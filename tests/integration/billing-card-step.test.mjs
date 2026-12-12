@@ -21,6 +21,7 @@ import { execFileSync } from 'node:child_process';
 import { createHmac } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { suite } from '../helpers/assert.mjs';
+import { ownerAddress } from '../helpers/signup.mjs';
 
 const BASE = process.env.TEST_BASE_URL || 'http://localhost:3000';
 const STAMP = Date.now().toString(36);
@@ -92,7 +93,7 @@ t.check('account created', made.status === 200 || made.status === 201, JSON.stri
 const ORG = made.data?.organization?.id;
 const token = sql(`SELECT token FROM invites WHERE org_id = '${ORG}'`)[0]?.token;
 const ownerJar = jar();
-const acc = await post('/api/auth/accept-invite', { token, name: 'Owner', email: OWNER.email, password: OWNER.password, agree: true }, ownerJar);
+const acc = await post('/api/auth/accept-invite', { token, name: 'Owner', email: OWNER.email, password: OWNER.password, agree: true, ...ownerAddress(`Card Step ${STAMP}`) }, ownerJar);
 t.check('invite accepted', acc.status === 200, JSON.stringify(acc.data));
 st = await get('/api/billing/status', ownerJar);
 t.check('card needed, owner', st.status === 200 && st.data.card_needed === true && st.data.is_owner === true && st.data.status === null, JSON.stringify(st.data));

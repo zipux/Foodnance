@@ -191,7 +191,7 @@ from 0024 on — org scoping, plans, suspension, the invoice cap, POS sales impo
 — was applied **by hand and never recorded**, so the command would try to replay
 0024 onward.
 
-**`migrations/` now runs to `0068_org_province.sql`** (0068 applied to staging and production by `--command` on 2026-10-22, unrecorded; pre-change production bookmark `00000618-00000000-0000510c-3f0bfe8276464eaf0eebcfd12540370a`) (0067 applied to staging and production by `--command` on 2026-10-21, unrecorded; pre-change production bookmark `0000060d-00000000-0000510b-76306f2b976073c9d1f3366e46e837f3`; 0061 applied to production by `--command` on 2026-10-06, unrecorded; 0058–0060 applied to production by `--command` on 2026-10-03, not recorded in `d1_migrations`; pre-change bookmark `000005b6-00000000-000050f9-0d0604a1c3a13f5c20f25018fe83498b`). Earlier it ran to `0052_invite_emails.sql` (0047–0051 landed after this note was written; 0052 is not on prod yet). It first ran to `0046_recurring_expense_dates.sql`: 0044–0046
+**`migrations/` now runs to `0069_org_address.sql`** (0069 applied to staging and production by `--command` on 2026-12-12, unrecorded; pre-change production bookmark `0000062e-00000000-0000513f-44eb373e52cc23fff67660c1ab59fd89`). Before it, `0068_org_province.sql` (0068 applied to staging and production by `--command` on 2026-10-22, unrecorded; pre-change production bookmark `00000618-00000000-0000510c-3f0bfe8276464eaf0eebcfd12540370a`) (0067 applied to staging and production by `--command` on 2026-10-21, unrecorded; pre-change production bookmark `0000060d-00000000-0000510b-76306f2b976073c9d1f3366e46e837f3`; 0061 applied to production by `--command` on 2026-10-06, unrecorded; 0058–0060 applied to production by `--command` on 2026-10-03, not recorded in `d1_migrations`; pre-change bookmark `000005b6-00000000-000050f9-0d0604a1c3a13f5c20f25018fe83498b`). Earlier it ran to `0052_invite_emails.sql` (0047–0051 landed after this note was written; 0052 is not on prod yet). It first ran to `0046_recurring_expense_dates.sql`: 0044–0046
 landed after that audit: 0044 is recorded as applied on 2026-08-04, 0045 and 0046
 are unconfirmed either way. Re-verify against live D1 — do not read the 0043
 figure as current.
@@ -637,6 +637,7 @@ npm run test:card-step      # card step + no-card lock + "No payment needed" —
 npm run test:fee-template   # fee templates per business, supplier rename — needs the sandbox (0066 applied locally)
 npm run test:roles          # team roles: switches, refusals, who changes what — needs the sandbox (0067 applied locally)
 npm run test:province       # province + tax names: create, change, /me, view-as — needs the sandbox (0068 applied locally)
+npm run test:signup-address # owner's address at sign-up — needs the sandbox (0069 applied locally)
 ```
 
 **The account purge** (`DELETE /api/admin/organizations/:id`, admin-screen button) is
@@ -1171,6 +1172,23 @@ viewed org's for an operator) from `orgProvince()`, a fail-soft read **outside**
 0068 still signs in and creates accounts (they read BC). The three province lists (server
 `PROVINCES`, `utils.js`, admin picker and form) are pinned equal by `tests/tax-names.test.mjs`.
 **Apply `0068` before deploying** (by file / `--command`). `npm run test:province` (needs the sandbox).
+
+### The owner gives the restaurant's address at sign-up (2026-12-12, migration `0069`)
+
+The operator often doesn't know where a new customer is, and the province names the taxes (0068).
+`accept-invite.html` now shows the **owner** (`/api/invites/lookup` answers `owner: true` for an
+invite with role `owner`) a "Your restaurant" block: name (pre-filled, theirs to correct), street,
+city, province, postal code. `signupBusiness()` in `src/index.ts` checks them and
+`POST /api/auth/accept-invite` refuses (400) before anything is written; the answers go to
+`organizations.name / street_address / city / province / postal_code` in the same batch as the user.
+A teammate is not asked, and those fields are **ignored** on their invite, so nobody but the owner
+can rename or move the business by joining. The province is **never pre-chosen** on the page, and
+it replaces whatever "Add a restaurant" was left on. Quebec is not offered (hint: write to hello@).
+The admin list shows the address under the name (fail-soft read). Nobody can edit the address
+after sign-up yet (the admin can still change the province). The privacy policy lists it (§2.1).
+Tests that accept an OWNER's invite must send `ownerAddress(name)` (`tests/helpers/signup.mjs`).
+**Apply `0069` before deploying** (by file / `--command`), or no owner can sign up.
+`tests/signup-address.test.mjs` + `npm run test:signup-address` (needs the sandbox, 0069 locally).
 
 ### The P&L sum is written once (2026-10-13, no migration)
 

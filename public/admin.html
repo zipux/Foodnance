@@ -264,6 +264,7 @@
                 <option value="NT">Northwest Territories</option>
                 <option value="NU">Nunavut</option>
               </select>
+              <small class="hint">Not sure? Leave it. The owner gives their address when they sign up, and that sets it.</small>
             </div>
             <!-- Set before the invite goes out: the card step charges for the
                  plan the account is on when the owner gets there. A commissary
@@ -565,7 +566,7 @@
             </tr></thead>
             <tbody>${rows.map(o => `
               <tr${o.archived_at ? ' style="opacity:.55"' : ''}>
-                <td><strong>${esc(o.name)}</strong></td>
+                <td><strong>${esc(o.name)}</strong>${o.address ? `<br><small style="color:var(--text-muted)">${esc(o.address)}</small>` : ''}</td>
                 <td class="owner">${ownerCell(o)}</td>
                 <td><span class="pill">${esc(o.account_type)}</span> ${provincePicker(o)}</td>
                 <td>${planPicker(o)}</td>

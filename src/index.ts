@@ -327,6 +327,26 @@ async function orgProvince(db: D1Database, org: string | null): Promise<string> 
   } catch (_) { return 'BC' }
 }
 
+// What the owner types about the business on the sign-up page (migration 0069).
+// The province is never assumed there: it names the taxes on their screens, so
+// it has to be their answer, not a default. Returns the cleaned values, or the
+// one thing to fix.
+const POSTAL_CODE = /^([ABCEGHJ-NPRSTVXY]\d[ABCEGHJ-NPRSTV-Z])[ -]?(\d[ABCEGHJ-NPRSTV-Z]\d)$/
+type SignupBusiness = { name: string; street: string; city: string; province: string; postal: string }
+function signupBusiness(body: Record<string, unknown>): SignupBusiness | { error: string } {
+  const name = cleanLabel(body.business_name, 120)
+  const street = cleanLabel(body.street_address, 160)
+  const city = cleanLabel(body.city, 80)
+  const province = String(body.province || '').trim().toUpperCase()
+  const postal = String(body.postal_code || '').trim().toUpperCase().match(POSTAL_CODE)
+  if (!name) return { error: 'Please enter the name of your restaurant.' }
+  if (!street) return { error: 'Please enter the street address.' }
+  if (!city) return { error: 'Please enter the city.' }
+  if (!PROVINCES.includes(province)) return { error: 'Please choose the province.' }
+  if (!postal) return { error: 'Please enter a valid Canadian postal code, like V5K 0A1.' }
+  return { name, street, city, province, postal: `${postal[1]} ${postal[2]}` }
+}
+
 const SESSION_USER_COLUMNS = `
        u.id, u.email, u.role, u.org_id, u.name,
        o.name           AS org_name,
@@ -2107,17 +2127,21 @@ app.post('/api/invites/lookup', async (c) => {
   if (!token) return invalid()
 
   const invite = await c.env.DB.prepare(
-    `SELECT i.email, i.name, o.name AS org_name
+    `SELECT i.email, i.name, i.role, o.name AS org_name
        FROM invites i JOIN organizations o ON o.id = i.org_id
       WHERE i.token = ? AND i.accepted_at IS NULL
         AND (i.expires_at IS NULL OR i.expires_at > datetime('now'))`,
-  ).bind(token).first<{ email: string; name: string; org_name: string }>()
+  ).bind(token).first<{ email: string; name: string; role: string; org_name: string }>()
   if (!invite) return invalid()
 
-  return c.json(invite)
+  // Only the owner is asked for the business's name and address.
+  return c.json({ email: invite.email, name: invite.name, org_name: invite.org_name, owner: invite.role === 'owner' })
 })
 
-// POST /api/auth/accept-invite  { token, name, email, password } — PUBLIC.
+// POST /api/auth/accept-invite  { token, name, email, password, agree } — PUBLIC.
+// The owner's invite also needs { business_name, street_address, city, province,
+// postal_code } (0069); a teammate's ignores them, so nobody but the owner can
+// rename or move the business.
 // Creates the user, consumes the invite, and signs the caller straight in —
 // see the note above /api/auth/login for why this is the one exception to
 // "no signup endpoint".
@@ -2155,6 +2179,8 @@ app.post('/api/auth/accept-invite', async (c) => {
   // No account without the agreement: the tick box is checked here, not only
   // in the page, so the record below can't be skipped.
   if (body.agree !== true) return c.json({ error: TERMS_REQUIRED }, 400)
+  const business = invite.role === 'owner' ? signupBusiness(body) : null
+  if (business && 'error' in business) return c.json({ error: business.error }, 400)
   // Global unique index on users.email — must be re-checked at redemption
   // time, not just when the invite was created, since two people could
   // accept different invites with the same email in the meantime.
@@ -2174,6 +2200,9 @@ app.post('/api/auth/accept-invite', async (c) => {
            // The role the invite was sent with (0067); an operator's invite is the owner's.
            TEAM_ROLES.includes(invite.role as TeamRole) ? invite.role : 'kitchen', name, TERMS_VERSION),
     c.env.DB.prepare(`UPDATE invites SET accepted_at = datetime('now') WHERE id = ?`).bind(invite.id),
+    ...(business ? [c.env.DB.prepare(
+      `UPDATE organizations SET name = ?, street_address = ?, city = ?, province = ?, postal_code = ? WHERE id = ?`,
+    ).bind(business.name, business.street, business.city, business.province, business.postal, invite.org_id)] : []),
   ])
   // Accepting the owner invite signs them straight in (below), so this is the
   // account's first sign-in. A teammate joining later is a no-op.
@@ -2356,8 +2385,15 @@ app.get('/api/admin/organizations', async (c) => {
     const pr = await c.env.DB.prepare('SELECT id, province FROM organizations').all<{ id: string; province: string | null }>()
     for (const r of pr.results ?? []) provinces.set(r.id, String(r.province || 'BC').toUpperCase())
   } catch (_) { /* before 0068: everyone reads BC */ }
+  // The address the owner gave at sign-up (0069), same fail-soft reason.
+  const addresses = new Map<string, string>()
+  try {
+    const ar = await c.env.DB.prepare('SELECT id, street_address, city, postal_code FROM organizations WHERE street_address IS NOT NULL')
+      .all<{ id: string; street_address: string; city: string | null; postal_code: string | null }>()
+    for (const r of ar.results ?? []) addresses.set(r.id, [r.street_address, r.city, r.postal_code].filter(Boolean).join(', '))
+  } catch (_) { /* before 0069: no addresses */ }
   const rows = (results || []).map((o: any) => ({
-    ...o, province: provinces.get(o.id) || 'BC',
+    ...o, province: provinces.get(o.id) || 'BC', address: addresses.get(o.id) || '',
     plan_label: planLabel(o.plan, o.account_type), reviewing_now: reviewsInvoices(o),
     // The plan's own limit for THIS account (old accounts keep the old one).
     plan_cap: planInvoiceCap(o),

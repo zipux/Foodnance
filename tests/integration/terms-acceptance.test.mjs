@@ -11,6 +11,7 @@
 //   · a super-admin is never asked; a paused account can still agree
 import { execFileSync } from 'node:child_process';
 import { suite } from '../helpers/assert.mjs';
+import { ownerAddress } from '../helpers/signup.mjs';
 
 const BASE = process.env.TEST_BASE_URL || 'http://localhost:3000';
 const STAMP = Date.now().toString(36);
@@ -56,7 +57,7 @@ const no = await post('/api/admin/organizations', { name: `Terms New ${STAMP}`, 
 t.check('account created with an invite', no.status === 200 || no.status === 201, JSON.stringify(no.data));
 const newOrg = no.data?.organization?.id;
 const token = sql(`SELECT token FROM invites WHERE org_id = '${newOrg}'`)[0]?.token;
-const base = { token, name: 'Newcomer', email: NEW.email, password: NEW.password };
+const base = { token, name: 'Newcomer', email: NEW.email, password: NEW.password, ...ownerAddress(`Terms New ${STAMP}`) };
 const refused = await post('/api/auth/accept-invite', base);
 t.check('no agreement: refused with 400', refused.status === 400 && /agree/i.test(refused.data?.error || ''), JSON.stringify(refused));
 const sly = await post('/api/auth/accept-invite', { ...base, agree: 'true' });

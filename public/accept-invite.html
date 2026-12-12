@@ -59,13 +59,13 @@
       margin-bottom: .35rem; color: var(--text);
     }
     .field { margin-bottom: 1rem; }
-    input[type="email"], input[type="password"], input[type="text"] {
+    input[type="email"], input[type="password"], input[type="text"], select {
       width: 100%; font-family: inherit; font-size: .95rem;
       padding: .65rem .8rem; color: var(--text);
       border: 1px solid var(--border); border-radius: var(--radius-sm);
       background: #fff; transition: border-color .15s ease, box-shadow .15s ease;
     }
-    input:focus {
+    input:focus, select:focus {
       outline: none; border-color: var(--primary);
       box-shadow: 0 0 0 3px rgba(3,105,161,.12);
     }
@@ -97,6 +97,13 @@
     .back { display: block; text-align: center; margin-top: 1rem; font-size: .85rem; color: var(--text-muted); text-decoration: none; }
     .back:hover { color: var(--text); }
 
+    .pair { display: flex; gap: .75rem; }
+    .pair .field { flex: 1 1 0; min-width: 0; }
+    .pair input, .pair select { height: 2.7rem; }
+    .group { margin: 1.4rem 0 .8rem; padding-top: 1.1rem; border-top: 1px solid var(--border); font-size: .95rem; font-weight: 700; }
+    .hint { margin: -.35rem 0 1rem; font-size: .8rem; line-height: 1.45; color: var(--text-muted); }
+    .hint a { color: inherit; }
+
     .agree { display: flex; align-items: flex-start; gap: 10px; margin: 4px 0 18px; font-size: 14px; font-weight: 400; line-height: 1.45; cursor: pointer; }
     .agree input { width: 18px; height: 18px; margin-top: 1px; flex: none; }
     .agree a { color: inherit; font-weight: 600; text-decoration: underline; }
@@ -122,7 +129,7 @@
 
       <div id="formState" class="hidden">
         <h1>Join <span id="orgNameText"></span></h1>
-        <p class="lede">Set your name and password to get started.</p>
+        <p class="lede" id="formLede">Set your name and password to get started.</p>
 
         <div class="error" id="acceptError">
           <i class="fas fa-circle-exclamation"></i>
@@ -138,6 +145,52 @@
             <label for="email">Email</label>
             <input type="email" id="email" autocomplete="username" required placeholder="you@yourbusiness.com" />
           </div>
+
+          <!-- The owner only (see /api/invites/lookup). The province names the taxes
+               on their screens, so it starts empty: their answer, never a default.
+               Keep the list equal to PROVINCES in src/index.ts. -->
+          <div id="businessFields" class="hidden">
+            <h2 class="group">Your restaurant</h2>
+            <div class="field">
+              <label for="businessName">Restaurant name</label>
+              <input type="text" id="businessName" autocomplete="organization" maxlength="120" />
+            </div>
+            <div class="field">
+              <label for="street">Street address</label>
+              <input type="text" id="street" autocomplete="address-line1" maxlength="160" placeholder="e.g. 123 Main St, Unit 4" />
+            </div>
+            <div class="field">
+              <label for="city">City</label>
+              <input type="text" id="city" autocomplete="address-level2" maxlength="80" />
+            </div>
+            <div class="pair">
+              <div class="field">
+                <label for="province">Province</label>
+                <select id="province" autocomplete="address-level1">
+                  <option value="">Choose…</option>
+                  <option value="AB">Alberta</option>
+                  <option value="BC">British Columbia</option>
+                  <option value="MB">Manitoba</option>
+                  <option value="NB">New Brunswick</option>
+                  <option value="NL">Newfoundland and Labrador</option>
+                  <option value="NT">Northwest Territories</option>
+                  <option value="NS">Nova Scotia</option>
+                  <option value="NU">Nunavut</option>
+                  <option value="ON">Ontario</option>
+                  <option value="PE">Prince Edward Island</option>
+                  <option value="SK">Saskatchewan</option>
+                  <option value="YT">Yukon</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="postal">Postal code</label>
+                <input type="text" id="postal" autocomplete="postal-code" maxlength="7" placeholder="V5K 0A1" style="text-transform:uppercase" />
+              </div>
+            </div>
+            <p class="hint">Your province sets the tax names you see (GST, HST, PST). Not on the list? Write to <a href="mailto:hello@foodnance.com">hello@foodnance.com</a>.</p>
+            <h2 class="group">Your password</h2>
+          </div>
+
           <div class="field">
             <label for="password">Password</label>
             <input type="password" id="password" autocomplete="new-password" required minlength="8" placeholder="at least 8 characters" />
@@ -169,6 +222,7 @@
     const loadingState = document.getElementById('loadingState');
     const invalidState = document.getElementById('invalidState');
     const formState     = document.getElementById('formState');
+    let isOwner = false;   // the owner also gives the restaurant's name and address
 
     function showInvalid() {
       loadingState.classList.add('hidden');
@@ -196,6 +250,14 @@
           em.readOnly = true;
         }
         if (data.name)  document.getElementById('name').value  = data.name;
+        if (data.owner) {
+          isOwner = true;
+          document.getElementById('businessName').value = data.org_name || '';
+          document.getElementById('formLede').textContent = 'Check your details, add your address and choose a password.';
+          document.getElementById('businessFields').classList.remove('hidden');
+          ['businessName', 'street', 'city', 'province', 'postal']
+            .forEach(id => { document.getElementById(id).required = true; });
+        }
 
         loadingState.classList.add('hidden');
         formState.classList.remove('hidden');
@@ -211,6 +273,8 @@
     function showError(msg) {
       errText.textContent = msg;
       errBox.classList.add('show');
+      // The owner's form is taller than the screen: without this, Join seems dead.
+      errBox.scrollIntoView({ block: 'center' });
     }
 
     form.addEventListener('submit', async function (e) {
@@ -239,6 +303,13 @@
             email:    document.getElementById('email').value.trim(),
             password,
             agree,
+            ...(isOwner ? {
+              business_name:  document.getElementById('businessName').value.trim(),
+              street_address: document.getElementById('street').value.trim(),
+              city:           document.getElementById('city').value.trim(),
+              province:       document.getElementById('province').value,
+              postal_code:    document.getElementById('postal').value.trim(),
+            } : {}),
           }),
         });
         const data = await resp.json().catch(() => ({}));
