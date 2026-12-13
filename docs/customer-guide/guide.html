@@ -1,0 +1,116 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Getting started with Foodnance</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,620&family=IBM+Plex+Sans:wght@400;500;600&display=block">
+<style>
+  @page { size: Letter; margin: 0; }
+  :root { --ink:#171512; --muted:#6b6659; --line:#e4e0d8; --bg:#faf9f6; --blue:#0369a1; --blue-d:#075985; --nav:#0f172a; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:'IBM Plex Sans',system-ui,sans-serif; color:var(--ink); font-size:10pt; line-height:1.46; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  .page { width:8.5in; height:11in; padding:.55in .68in .42in; background:var(--bg); page-break-after:always; display:flex; flex-direction:column; gap:.2in; overflow:hidden; }
+  .page:last-child { page-break-after:auto; }
+  h1,h2,h3 { font-family:'Fraunces',Georgia,serif; font-weight:620; margin:0; line-height:1.15; }
+  h1 { font-size:28pt; letter-spacing:-.01em; } h2 { font-size:15.5pt; } h3 { font-size:11.5pt; margin-bottom:3pt; }
+  p { margin:0; } b { font-weight:600; }
+  .logo { height:.44in; align-self:flex-start; }
+  .lede { font-size:12pt; color:#3d3a33; margin-top:5pt; }
+  ul { margin:0; padding-left:1.1em; } li { margin-bottom:3.5pt; } li:last-child { margin-bottom:0; }
+  .ready { background:#fff; border:1px solid var(--line); border-radius:9px; padding:.13in .18in .14in; }
+  .ready ul { display:grid; grid-template-columns:1fr 1fr 1fr; gap:.22in; list-style:none; padding:0; font-size:9.5pt; line-height:1.4; } .ready li { margin:0; }
+  .step { display:grid; grid-template-columns:27pt 1fr; }
+  .step > .n { width:19pt; height:19pt; border-radius:50%; background:var(--blue); color:#fff; font-weight:600; font-size:9.5pt; line-height:19pt; text-align:center; margin-top:1pt; }
+  .step h2 { margin-bottom:5pt; } .step .sub { margin-bottom:6pt; color:#3d3a33; }
+  .btn { font-weight:600; color:var(--blue-d); white-space:nowrap; }
+  .shot { border:1px solid var(--line); border-radius:8px; overflow:hidden; background:#fff; box-shadow:0 4px 14px rgba(15,23,42,.06); } .shot img { display:block; width:100%; }
+  .cols { display:grid; gap:.3in; align-items:start; }
+  .tag { display:inline-block; border-radius:99px; font-size:8.4pt; font-weight:600; padding:1.5pt 7pt; white-space:nowrap; }
+  .t1{background:#dbeafe;color:#1d4ed8}.t2{background:#fef3c7;color:#b45309}.t3{background:#d1fae5;color:#065f46}
+  .status { display:grid; grid-template-columns:92pt 1fr; row-gap:5pt; align-items:baseline; margin:6pt 0 9pt; }
+  table { border-collapse:collapse; width:100%; font-size:9.5pt; } td { border-top:1px solid var(--line); padding:4.2pt 0; vertical-align:top; } td:first-child { font-weight:600; width:1.25in; padding-right:8pt; } tr:last-child td { padding-bottom:0; }
+  .box { background:#fff; border:1px solid var(--line); border-radius:9px; padding:.14in .18in; font-size:9.5pt; line-height:1.42; }
+  .band { background:var(--nav); color:#e2e8f0; border-radius:10px; padding:.16in .22in; display:flex; justify-content:space-between; align-items:center; gap:.3in; } .band h2 { color:#fff; margin-bottom:2pt; } .band .c { text-align:right; line-height:1.6; white-space:nowrap; } .band .c b { color:#fff; }
+  .foot { margin-top:auto; display:flex; justify-content:space-between; font-size:7.8pt; color:var(--muted); border-top:1px solid var(--line); padding-top:5pt; }
+</style></head><body>
+
+<section class="page">
+  <img class="logo" src="img/logo.svg" alt="Foodnance">
+  <div><h1>Getting started with Foodnance</h1><p class="lede">From your sign-up link to the real cost of your first dish.</p></div>
+
+  <div class="ready"><h3>Have these ready</h3><ul>
+    <li><b>A payment card.</b> It starts your free trial. Nothing is charged for 14 days.</li>
+    <li><b>This week’s supplier invoices.</b> PDFs, or clear photos from your phone.</li>
+    <li><b>One recipe with its quantities.</b> Pick a dish you sell a lot.</li></ul></div>
+
+  <div class="step"><div class="n">1</div><div><h2>Create your account</h2><ul>
+    <li>Open the link in your invitation email. It works once and lasts 7 days. If it has expired, write to us and we’ll send a new one.</li>
+    <li>Enter your name, your restaurant’s name and address, and choose a password.</li>
+    <li>Add your card to start the 14-day free trial. The first payment is on day 15. Cancel before then and you pay nothing.</li>
+    <li>After that, sign in at <b>foodnance.com</b>. It opens in the browser on your phone, tablet or computer. There is nothing to install.</li></ul></div></div>
+
+  <div class="step"><div class="n">2</div><div><h2>Upload your invoices</h2><ul>
+    <li>Go to <span class="btn">Upload Invoice</span>, then <span class="btn">Choose File</span>, or <span class="btn">Take Photo</span> on your phone. Then press <span class="btn">Upload &amp; Save</span>.</li>
+    <li>Upload one invoice at a time. If it has several pages, add them all before you press Upload &amp; Save.</li>
+    <li>You can upload invoices dated up to 7 days before you first signed in. Older ones are not accepted.</li></ul></div></div>
+
+  <div class="step"><div class="n">3</div><div><h2>We check them first</h2>
+    <p>For your first 30 days, our team checks your invoices before they reach you. It takes 48 hours at most. The <b>Invoices</b> page shows where each one is:</p>
+    <div class="status"><span><span class="tag t1">Processing</span></span><span>We are checking it. There is nothing for you to do.</span>
+      <span><span class="tag t2">Action Required</span></span><span>It is ready for you. Open it, look it over and approve it (step 4).</span>
+      <span><span class="tag t3">Closed</span></span><span>You approved it. Your prices and costs now include it.</span></div>
+    <div class="shot"><img src="img/invoices.png" alt="The Invoices page: one invoice Processing, one Action Required and one Closed"></div></div></div>
+
+  <div class="foot"><span>Screens show a sample restaurant.</span><span>1 / 3</span></div>
+</section>
+
+<section class="page">
+  <div class="step"><div class="n">4</div><div><h2>Approve an invoice</h2>
+    <p class="sub">Open an invoice marked <span class="tag t2">Action Required</span> and compare it with the paper.</p>
+    <div class="shot" style="margin-bottom:8pt"><img src="img/lines.png" alt="The lines of an invoice, with the question: Same as Mozzarella Fior di Latte?"></div>
+    <ul>
+    <li><b>Packaging, quantity and price.</b> Check the pack size most carefully. Your cost per kg comes from it.</li>
+    <li><b>“Same as…?”</b> means the name is close to a product you already have. Press <span class="btn">Use it</span> if it is the same thing, or <span class="btn">No</span> if it isn’t. Foodnance remembers your answer.</li>
+    <li><b>“Pack size changed?”</b> means last time it was different. <span class="btn">Keep</span> the size on this invoice, or <span class="btn">Use</span> the old one.</li>
+    <li><b>Power, phone or insurance bill?</b> Tick <b>This is an expense bill</b>. It goes to your P&amp;L, not to your products.</li>
+    <li>When it looks right, press <span class="btn">Confirm &amp; Save</span>. Found a mistake after that? Write to us and we’ll help.</li></ul></div></div>
+
+  <div class="cols" style="grid-template-columns:1fr 1fr">
+    <div class="step"><div class="n">5</div><div><h2>Add a recipe</h2>
+      <p class="sub">Something you prepare, like a sauce or a dough. Go to <b>Recipes</b>.</p>
+      <ul style="margin-bottom:8pt"><li>Type the name and the <b>yield</b>: how much it makes.</li><li>Add each ingredient, or paste your list into <span class="btn">Quick add from text</span>. Press <span class="btn">Save Recipe</span>.</li></ul>
+      <div class="shot" style="width:2.7in"><img src="img/recipe.png" alt="Pomodoro Sauce: five ingredients, total cost $30.90, $5.15 per kg"></div></div></div>
+    <div class="step"><div class="n">6</div><div><h2>Turn it into a dish</h2>
+      <p class="sub">What the customer orders, and what it earns you. Go to <b>Finished Products</b>.</p>
+      <ul style="margin-bottom:8pt"><li>Add the recipes and products in one portion.</li><li>Type your <b>selling price</b>, without tax. You see the cost, profit and margin. Press <span class="btn">Save</span>.</li></ul>
+      <div class="shot" style="width:2.7in"><img src="img/dish.png" alt="Spaghetti Pomodoro: cost $2.24, selling price $15, profit $12.76, margin 85.1%"></div></div></div>
+  </div>
+  <p style="font-size:9.5pt;color:#3d3a33;padding-left:27pt">You never type ingredient prices. They come from your invoices, and your recipe and dish costs change with them.</p>
+  <div class="foot"><span>Screens show a sample restaurant.</span><span>2 / 3</span></div>
+</section>
+
+<section class="page">
+  <div class="cols" style="grid-template-columns:1fr 1fr">
+    <div class="step"><div class="n">7</div><div><h2>Watch your prices</h2>
+      <p class="sub"><b>Price Movers</b> lists the products whose price changed most since the last delivery.</p>
+      <p class="sub">It needs two deliveries of the same product, so it fills up after a week or two.</p>
+      <p class="sub">Click a product to see what you paid each time. <span class="btn">Vendor Compare</span> puts your suppliers side by side.</p>
+      <div class="shot"><img src="img/trend.png" alt="Roma Tomatoes went from $1.39 to $1.56 per lb over three purchases"></div></div></div>
+    <div class="step"><div class="n">8</div><div><h2>Read your P&amp;L</h2>
+      <p class="sub">Food and drinks come from your approved invoices. You add the rest:</p>
+      <ul style="margin-bottom:8pt"><li><b>Net sales:</b> your sales for the month, after discounts and refunds, without tax.</li><li><b>Wages:</b> <span class="btn">Add pay period</span>.</li><li><b>Rent:</b> <span class="btn">Add fixed monthly cost</span>, once.</li></ul>
+      <div class="shot" style="width:2.75in"><img src="img/pnl-top.png" alt="November: net sales $8,400, food 25%, drinks 1%, gross profit 73%"><p style="font-size:8.2pt;color:var(--muted);text-align:center;padding:2pt 0;border-top:1px dashed #cfc9bd;border-bottom:1px dashed #cfc9bd;background:#faf9f6">then wages, supplies, rent and other costs</p><img src="img/pnl-bottom.png" alt="Net profit $1,952.99, 23% of sales"></div></div></div>
+  </div>
+
+  <div class="cols" style="grid-template-columns:1.12fr 1fr;gap:.22in">
+    <div class="box"><h3>Your routine</h3><table>
+      <tr><td>Every delivery</td><td>Upload the invoice.</td></tr>
+      <tr><td>Every few days</td><td>Approve what is in Action Required.</td></tr>
+      <tr><td>Every week</td><td>Look at Price Movers.</td></tr>
+      <tr><td>End of the month</td><td>Add sales and wages, then read the P&amp;L.</td></tr></table></div>
+    <div class="box"><h3>Good to know</h3><ul>
+      <li><b>Your team:</b> in Settings (the gear), press <span class="btn">Invite someone</span>. Choose Manager or Kitchen staff.</li>
+      <li><b>Invoices a month:</b> up to 80 on Essentials and 200 on Pro. The count restarts on the 1st.</li>
+      <li><b>Card, receipts, cancelling:</b> Settings, then Billing.</li></ul></div>
+  </div>
+  <p style="font-size:9.5pt;color:#3d3a33"><b>On the Pro plan</b> you also have your stock, stock counts, waste, and sales imported from your till’s export file. Write to us when you are ready to start with them and we’ll help you set them up.</p>
+  <div class="band"><div><h2>Stuck? Write to us.</h2><p>A photo of your screen helps us answer faster.</p></div><div class="c"><b>hello@foodnance.com</b><br>Payments: <b>billing@foodnance.com</b></div></div>
+  <div class="foot"><span>Screens show a sample restaurant.</span><span>3 / 3</span></div>
+</section>
+</body></html>
