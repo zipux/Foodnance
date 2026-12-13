@@ -58,6 +58,7 @@ const good = { token, name: 'Olive', email, password: 'addr-owner-pw-1', agree: 
   ...ownerAddress(`Olive's Table ${STAMP}`), city: 'Markham', province: 'ON', postal_code: 'l3r9r4' };
 const bad = [
   ['no restaurant name', { business_name: '  ' }, /name of your restaurant/], ['no street', { street_address: '' }, /street/],
+  ['no name of their own', { name: '' }, /your name/], ['only spaces for a name', { name: '   ' }, /your name/],
   ['no city', { city: '' }, /city/], ['no province', { province: '' }, /province/], ['Quebec', { province: 'QC' }, /province/],
   ['no postal code', { postal_code: '' }, /postal/], ['a US zip code', { postal_code: '90210' }, /postal/],
 ];

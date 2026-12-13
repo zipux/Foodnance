@@ -2172,6 +2172,7 @@ app.post('/api/auth/accept-invite', async (c) => {
     return c.json({ error: 'Please use the email address this invite was sent to.' }, 400)
   }
 
+  if (!name) return c.json({ error: 'Please enter your name.' }, 400)
   if (!email.includes('@')) return c.json({ error: 'A valid email is required.' }, 400)
   if (password.length < MIN_PASSWORD_LEN) {
     return c.json({ error: `Password must be at least ${MIN_PASSWORD_LEN} characters.` }, 400)

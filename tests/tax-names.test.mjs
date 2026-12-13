@@ -54,9 +54,8 @@ const admin = readFileSync(join(ROOT, 'public', 'admin.html'), 'utf8');
 const am = admin.match(/const PROVINCE_CODES = \[([^\]]+)\]/);
 const adminList = am ? [...am[1].matchAll(/'([A-Z]{2})'/g)].map(m => m[1]).sort() : [];
 t.check('admin list picker = utils.js provinces', eq(adminList, utilsCodes));
-const formBlock = admin.slice(admin.indexOf('<select id="province">'), admin.indexOf('</select>', admin.indexOf('<select id="province">')));
-const formCodes = [...formBlock.matchAll(/value="([A-Z]{2})"/g)].map(m => m[1]).sort();
-t.check('admin "Add a restaurant" form = utils.js provinces', eq(formCodes, utilsCodes));
-t.check('Quebec is not offered', !serverCodes.includes('QC') && !formCodes.includes('QC'));
+// "Add a restaurant" no longer asks for it: the owner's address sets it (0069).
+t.check('"Add a restaurant" does not ask for a province', !admin.includes('id="province"') && !admin.includes("$('province')"));
+t.check('Quebec is not offered', !serverCodes.includes('QC') && !adminList.includes('QC'));
 
 t.done();

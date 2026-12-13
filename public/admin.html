@@ -246,26 +246,9 @@
               </select>
               <small class="hint" id="accountTypePlanHint"></small>
             </div>
-            <!-- Names the taxes on their screens (GST/HST, PST/RST). Quebec is not
-                 offered. Changeable later in the list below. -->
-            <div class="field">
-              <label for="province">Province</label>
-              <select id="province">
-                <option value="BC">British Columbia</option>
-                <option value="AB">Alberta</option>
-                <option value="SK">Saskatchewan</option>
-                <option value="MB">Manitoba</option>
-                <option value="ON">Ontario</option>
-                <option value="NS">Nova Scotia</option>
-                <option value="NB">New Brunswick</option>
-                <option value="NL">Newfoundland and Labrador</option>
-                <option value="PE">Prince Edward Island</option>
-                <option value="YT">Yukon</option>
-                <option value="NT">Northwest Territories</option>
-                <option value="NU">Nunavut</option>
-              </select>
-              <small class="hint">Not sure? Leave it. The owner gives their address when they sign up, and that sets it.</small>
-            </div>
+            <!-- No province here: the owner gives their address when they sign up
+                 (0069) and that sets it. Until then the account reads BC. It can
+                 still be changed in the list below. -->
             <!-- Set before the invite goes out: the card step charges for the
                  plan the account is on when the owner gets there. A commissary
                  is always Production, so this hides for one. -->
@@ -427,7 +410,6 @@
         owner_email:    $('ownerEmail').value.trim(),
         account_type:   $('accountType').value,
         plan:           $('plan').value,
-        province:       $('province').value,
       };
 
       try {

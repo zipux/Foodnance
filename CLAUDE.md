@@ -1165,12 +1165,12 @@ in `utils.js`: BC/SK GST + PST, MB GST + RST, AB and the territories GST only, O
 provinces HST only (`prov: null`, `provOr: 'PST'` for an invoice that carries one anyway, e.g. a BC
 supplier's PST, which is always shown). The P&L PST line, its tax sentence, the invoice screen's
 tax boxes and summary use it; the PST box hides where there is no provincial tax and the invoice
-has none. Set on **Add a restaurant**, changed in the admin list (`POST
+has none. Set by the owner's address at sign-up (0069; **Add a restaurant** stopped asking for it 2026-12-13, so a new account reads BC until then), changed in the admin list (`POST
 /api/admin/organizations/:id/province`, super-admin only). `/api/auth/me` sends `province` (the
 viewed org's for an operator) from `orgProvince()`, a fail-soft read **outside**
 `SESSION_USER_COLUMNS`, and create/list read and write it fail-soft too, so a database without
 0068 still signs in and creates accounts (they read BC). The three province lists (server
-`PROVINCES`, `utils.js`, admin picker and form) are pinned equal by `tests/tax-names.test.mjs`.
+`PROVINCES`, `utils.js`, admin list picker) are pinned equal by `tests/tax-names.test.mjs`.
 **Apply `0068` before deploying** (by file / `--command`). `npm run test:province` (needs the sandbox).
 
 ### The owner gives the restaurant's address at sign-up (2026-12-12, migration `0069`)
@@ -1181,9 +1181,9 @@ invite with role `owner`) a "Your restaurant" block: name (pre-filled, theirs to
 city, province, postal code. `signupBusiness()` in `src/index.ts` checks them and
 `POST /api/auth/accept-invite` refuses (400) before anything is written; the answers go to
 `organizations.name / street_address / city / province / postal_code` in the same batch as the user.
-A teammate is not asked, and those fields are **ignored** on their invite, so nobody but the owner
+"Your name" is required for everyone (page and server, 2026-12-13). A teammate is not asked, and those fields are **ignored** on their invite, so nobody but the owner
 can rename or move the business by joining. The province is **never pre-chosen** on the page, and
-it replaces whatever "Add a restaurant" was left on. Quebec is not offered (hint: write to hello@).
+it replaces the BC every new account starts with. Quebec is not offered (hint: write to hello@).
 The admin list shows the address under the name (fail-soft read). Nobody can edit the address
 after sign-up yet (the admin can still change the province). The privacy policy lists it (§2.1).
 Tests that accept an OWNER's invite must send `ownerAddress(name)` (`tests/helpers/signup.mjs`).
