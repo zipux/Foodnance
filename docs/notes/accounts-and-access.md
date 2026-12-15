@@ -131,6 +131,32 @@ Tests that accept an OWNER's invite must send `ownerAddress(name)` (`tests/helpe
 **Apply `0069` before deploying** (by file / `--command`), or no owner can sign up.
 `tests/signup-address.test.mjs` + `npm run test:signup-address` (needs the sandbox, 0069 locally).
 
+### Settings → Your data: download everything (added 2026-12-15, no migration)
+A "Your data" box in Settings for the **owner and managers** (and the operator while viewing as a
+customer). Kitchen staff never see it. It works while an account is paused (it only reads).
+- **One Excel file** (`public/static/export.js`, built in the browser, no library): a first tab
+  "About this file", then Products, Price history, Suppliers, Invoices, Invoice lines, Recipes,
+  Dishes, P&L by month, Stock, Stock counts, Stock history, Sales, Till sales, Expenses, Staff.
+  It reads the same lists the pages read, so **the server's role and plan rules decide what is in
+  it**: a list refused with 403 drops its tab and the first tab says why ("Not part of your
+  role / plan"). An Essential account gets no Stock counts, Till sales or Staff. Without "See
+  prices and costs" the price and cost columns go (invoice amounts stay, as on the invoice
+  screens). Recipe and dish costs come from `buildLiveCostIndex()` (today's prices); each P&L
+  month is `periodProfitSummary([month], …)` with the P&L page's remembered basis
+  (`localStorage pnlBasis`), for at most the last 36 months. Price history comes from
+  `product_entries`, which the API serves without voided rows; voided invoices show in
+  Invoices / Invoice lines, marked. The Stock tab has quantities only: the stock value lives in
+  `inventory.js`'s own price map and was not copied.
+- **Invoice photos and PDFs, one ZIP per month**: `GET /api/export/invoice-files` lists every page
+  of every invoice (`file_key` plus `parsed_data.pages`) with sizes from one R2 listing of the
+  business's folder. It refuses kitchen staff itself (GET routes are otherwise open to every
+  role) and keeps only keys where `orgFromKey(key) === orgOf(c)`. The browser then fetches each
+  file through `/api/files/…`, with its own ownership check, and zips them without compression, so the worker
+  does no heavy work. Names: `2026-11-24 Sysco 5520318.pdf`, `… (page 2 of 3)`, `… VOID`,
+  `(no number)`, `(2)` for a repeat; the Excel file's Invoices tab carries the same names.
+- Tests: `tests/export.test.mjs` (ZIP and Excel writers, names, tabs, markup, the route's rules),
+  `tests/integration/export-data.test.mjs` (needs the sandbox).
+
 ### Plan tiers (Essential / Pro)
 `organizations.plan` (migration `0039`) is enforced in the **same `/api/*` middleware chokepoint** as auth and suspension. `PRO_FEATURES` lists what Pro adds (`inventory_tools`, `stock_takes`, `storage_layout`, `staff`, `true_cogs`); `featureForPath()` maps a request to a feature, `PRO_ONLY_TABLES` does the same for the generic table routes. The map lists **only what Pro adds**, so an unlisted/new endpoint is open by default — a missing gate costs a little revenue, a wrong gate breaks a customer's shift. Refusals are 403 `{ upgrade_required: true, feature, plan }`. Super-admins are exempt, as with suspension.
 

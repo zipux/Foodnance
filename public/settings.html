@@ -62,6 +62,20 @@
     .usage-line { font-size: .9rem; }
     .upsell { margin-top: 1rem; padding: .85rem; border-radius: var(--radius-sm); background: #f8fafc; border: 1px solid var(--border); font-size: .85rem; }
     .upsell ul { margin: .4rem 0 .7rem 1.1rem; padding: 0; }
+
+    /* Your data (export.js) */
+    #dataCard { border: 1px solid #bae6fd; }
+    .new-chip { background: #f0f9ff; color: #075985; border: 1px solid #bae6fd; border-radius: 999px;
+                padding: .05rem .55rem; font-size: .72rem; font-weight: 600; margin-left: .4rem; vertical-align: middle; }
+    .export-intro { margin: 0 0 1.1rem; font-size: .92rem; }
+    .export-block { padding: 1rem; border: 1px solid var(--border); border-radius: var(--radius-sm); margin-bottom: 1rem; }
+    .export-block h3 { margin: 0 0 .35rem; font-size: .98rem; }
+    .export-block p { margin: 0 0 .6rem; font-size: .88rem; }
+    .export-file { font-size: .82rem; color: var(--text-muted); margin-bottom: .75rem; word-break: break-word; }
+    .export-status { margin-top: .6rem; font-size: .85rem; min-height: 1.1em; }
+    .export-size { color: var(--text-muted); white-space: nowrap; }
+    .export-act { text-align: right; }
+    .export-more { display: inline-block; margin-top: .6rem; font-size: .85rem; }
   </style>
   <script src="/static/nav-gate.js?v=20261021-2"></script>
 </head>
@@ -112,6 +126,42 @@
       </div>
       <div class="card-body" id="billingBody">
         <p class="team-sub"><i class="fas fa-spinner fa-spin"></i> Loading…</p>
+      </div>
+    </section>
+
+    <!-- Your data: the owner and managers (export.js shows it). -->
+    <section class="card hidden" id="dataCard">
+      <div class="card-header">
+        <h2><i class="fas fa-download"></i> Your data <span class="new-chip">New</span></h2>
+      </div>
+      <div class="card-body">
+        <p class="export-intro">Everything in Foodnance belongs to your business. Download a copy whenever you like, also while your account is paused.</p>
+
+        <div class="export-block">
+          <h3>Everything in one Excel file</h3>
+          <p>Products, prices, suppliers, invoices, recipes, dishes, P&amp;L by month, stock, sales, expenses and staff, one tab each. Recipe and dish costs are at today&rsquo;s prices.</p>
+          <div class="export-file" id="exportXlsxName"></div>
+          <button type="button" class="btn btn-primary" id="exportXlsxBtn"><i class="fas fa-file-excel"></i> Download my data (Excel)</button>
+          <div class="export-status" id="exportXlsxStatus"></div>
+        </div>
+
+        <div class="export-block">
+          <h3>Invoice photos and PDFs</h3>
+          <p>One ZIP file per month. Each file is named by date, supplier and invoice number, so it matches the Invoices tab of the Excel file. The CRA asks you to keep invoices for six years.</p>
+          <div class="table-scroll" id="exportMonthsWrap">
+            <table class="data-table">
+              <thead>
+                <tr><th>Month</th><th>Invoices</th><th>Size</th><th></th></tr>
+              </thead>
+              <tbody id="exportMonthsBody"></tbody>
+            </table>
+          </div>
+          <p class="team-sub hidden" id="exportMonthsEmpty">No invoice photos or PDFs yet.</p>
+          <a href="#" class="export-more hidden" id="exportMonthsMore">Show earlier months</a>
+          <div class="export-status" id="exportZipStatus"></div>
+        </div>
+
+        <p class="team-sub">Seen by the owner and managers. If you switch something off for managers, such as the P&amp;L, their Excel file leaves it out too.</p>
       </div>
     </section>
 
@@ -227,5 +277,6 @@
   <script src="/static/env-banner.js?v=20260807-2"></script>
   <script src="/static/utils.js?v=20261022-1"></script>
   <script src="/static/settings.js?v=20261021-2"></script>
+  <script src="/static/export.js?v=20261215-1"></script>
 </body>
 </html>

@@ -5418,6 +5418,77 @@ app.get('/api/files/:prefix{.+}', async (c) => {
   return new Response(obj.body, { headers })
 })
 
+// ─── Your data: the invoice files, for Settings → Your data ──────────
+// GET /api/export/invoice-files
+// Every uploaded page of every invoice of this business, with its size, so the
+// Settings box can offer one ZIP per month. The browser builds each ZIP itself
+// from /api/files/…, which keeps its own ownership check, so nothing here sends
+// file contents and the worker does no heavy work.
+//
+// The owner and managers only (and the operator while viewing as a customer).
+// GET routes are otherwise open to every role, so this route checks for itself.
+// A paused account can still use it: it is a GET.
+app.get('/api/export/invoice-files', async (c) => {
+  const me = c.get('user') as SessionUser
+  if (teamRoleOf(me.role) === 'kitchen') return permissionRefused(c, null)
+  const org = orgOf(c)
+
+  // json_extract, not the whole parsed_data: that column holds the AI's full
+  // reading and would make this answer far too large. A multi-page invoice lists
+  // its pages' file keys in parsed_data.pages (pages[0] is the first upload).
+  const rows = await c.env.DB.prepare(
+    `SELECT id, invoice_date, upload_date, created_at, vendor, invoice_number, voided_at, file_key,
+            CASE WHEN json_valid(parsed_data) THEN json_extract(parsed_data, '$.pages') END AS pages_json
+       FROM invoices WHERE org_id IS ?
+      ORDER BY invoice_date DESC, created_at DESC`
+  ).bind(org).all<{
+    id: string; invoice_date: string | null; upload_date: string | null; created_at: string | null
+    vendor: string | null; invoice_number: string | null; voided_at: string | null
+    file_key: string | null; pages_json: string | null
+  }>()
+
+  // Sizes from one listing of this business's own folder (1,000 keys a call).
+  const sizes = new Map<string, number>()
+  const prefix = `uploads/${orgSegment(org)}/`
+  let cursor: string | undefined
+  for (let i = 0; i < 200; i++) {
+    const listed = await c.env.FILES.list({ prefix, cursor })
+    for (const o of listed.objects) sizes.set(o.key, o.size)
+    if (!listed.truncated) break
+    cursor = listed.cursor
+  }
+
+  const invoices = []
+  for (const r of rows.results || []) {
+    let pages: string[] = []
+    try {
+      const p = r.pages_json ? JSON.parse(r.pages_json) : null
+      if (Array.isArray(p)) pages = p.filter((k: unknown) => typeof k === 'string' && k)
+    } catch (_) { pages = [] }
+    // The first upload is never left out, even if a page list forgot it.
+    if (r.file_key && !pages.includes(r.file_key)) pages.unshift(r.file_key)
+    // Only this business's own files: the same rule /api/files applies.
+    const files = [...new Set(pages)]
+      .filter(k => orgFromKey(k) === org)
+      .map(k => ({ key: k, size: sizes.has(k) ? sizes.get(k)! : null }))
+    if (!files.length) continue
+    invoices.push({
+      id: r.id, invoice_date: r.invoice_date, upload_date: r.upload_date, created_at: r.created_at,
+      vendor: r.vendor, invoice_number: r.invoice_number, voided: !!r.voided_at, files,
+    })
+  }
+
+  // The business's name, for the downloaded files' names. The operator viewing
+  // as a customer has no org_name of their own.
+  let orgName = me.org_name
+  if (me.role === 'super_admin' && org) {
+    const o = await c.env.DB.prepare('SELECT id, name FROM organizations WHERE id = ?')
+      .bind(org).first<{ id: string; name: string }>()
+    orgName = o?.name || null
+  }
+  return c.json({ org_name: orgName || '', invoices })
+})
+
 // ─── Invoice lines: bulk replace all lines for one invoice ──────
 // POST /api/invoice-lines/:invoice_id/replace
 // Body: { lines: [...], tax_pst, tax_gst, delivery, credit, other_cost, other_desc }

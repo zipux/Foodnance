@@ -33,6 +33,7 @@ npm run test:fee-template   # fee templates per business, supplier rename — ne
 npm run test:roles          # team roles: switches, refusals, who changes what — needs the sandbox (0067 applied locally)
 npm run test:province       # province + tax names: create, change, /me, view-as — needs the sandbox (0068 applied locally)
 npm run test:signup-address # owner's address at sign-up — needs the sandbox (0069 applied locally)
+node tests/integration/export-data.test.mjs # Settings → Your data: invoice-file list, roles, own files only, view-as — needs the sandbox
 ```
 
 ### The account purge
