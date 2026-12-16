@@ -29,7 +29,7 @@ const TENANT_TABLES = new Set([
   'categories', 'certification_types', 'finished_product_items', 'finished_products',
   'generic_products', 'inventory', 'invoice_lines', 'invoices', 'item_placements',
   'labor_periods',
-  'operating_expenses', 'pos_imports', 'pos_item_map', 'pos_sale_lines',
+  'operating_expenses', 'operator_notices', 'pos_imports', 'pos_item_map', 'pos_sale_lines',
   'product_aliases', 'product_entries', 'product_mappings',
   'recipe_items', 'recipes', 'recurring_expenses', 'sales_monthly', 'spread_expenses',
   'staff', 'staff_certifications', 'stock_log', 'stock_take_items', 'stock_takes',

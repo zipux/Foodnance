@@ -50,7 +50,8 @@
     "test:fee-template": "node tests/integration/fee-template-per-org.test.mjs",
     "test:roles": "node tests/integration/team-roles.test.mjs",
     "test:province": "node tests/integration/province.test.mjs",
-    "test:signup-address": "node tests/integration/signup-address.test.mjs"
+    "test:signup-address": "node tests/integration/signup-address.test.mjs",
+    "test:operator-notice": "node tests/integration/operator-notice.test.mjs"
   },
   "dependencies": {
     "hono": "^4.12.7"

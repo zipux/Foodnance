@@ -31,7 +31,7 @@ const TENANT_TABLES = [
   'ai_cap_blocks', 'ai_parse_log',
   'categories', 'certification_types', 'finished_product_items', 'finished_products',
   'generic_products', 'inventory', 'invoice_lines', 'invoices', 'item_placements',
-  'labor_periods', 'operating_expenses', 'pos_imports', 'pos_item_map', 'pos_sale_lines',
+  'labor_periods', 'operating_expenses', 'operator_notices', 'pos_imports', 'pos_item_map', 'pos_sale_lines',
   'product_aliases', 'product_entries', 'product_mappings',
   'recipe_items', 'recipes', 'recurring_expenses', 'sales_monthly', 'spread_expenses',
   'staff', 'staff_certifications', 'stock_log', 'stock_take_items', 'stock_takes',
@@ -125,6 +125,7 @@ async function seed(o) {
 
   sql(`INSERT INTO ai_parse_log (id, org_id, kind, input_tokens, output_tokens, cost) VALUES ('apl-${o.id}', '${o.id}', 'invoice', 100, 50, 0.01)`);
   sql(`INSERT INTO ai_cap_blocks (id, org_id, cap, used) VALUES ('acb-${o.id}', '${o.id}', 150, 150)`);
+  sql(`INSERT INTO operator_notices (id, org_id, kind, status) VALUES ('opn-${o.id}', '${o.id}', 'invoices_waiting', 'sent')`);
 
   // A password-reset row through the real path: this is the row that points at
   // the user, so it is what a purge trips on if it deletes users first.
@@ -142,7 +143,7 @@ t.check('target has rows in the data tables',
   ['suppliers', 'generic_products', 'staff', 'certification_types', 'staff_certifications'].every(tb => targetBefore[tb] > 0),
   JSON.stringify(targetBefore));
 t.check('target has AI log rows (they point at the org row)',
-  targetBefore.ai_parse_log > 0 && targetBefore.ai_cap_blocks > 0, JSON.stringify(targetBefore));
+  targetBefore.ai_parse_log > 0 && targetBefore.ai_cap_blocks > 0 && targetBefore.operator_notices > 0, JSON.stringify(targetBefore));
 t.check('target has an uploaded file', !!target.fileKey && target.fileKey.startsWith(`uploads/${target.id}/`), target.fileKey);
 t.check('target has a password-reset record',
   authCount('password_resets', `user_id IN (SELECT id FROM users WHERE org_id = '${target.id}')`) > 0);

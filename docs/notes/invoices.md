@@ -53,6 +53,26 @@ decision; they look at the Invoices page. Everything fails soft to the old behav
 `review_mode` — **apply `0060` before deploying**. Tests that create accounts and need
 ordinary invoices set them to `direct` first. `npm run test:processing` (needs the sandbox).
 
+**"Invoices to check" email to the operator (2026-12-17, migration `0070`).** Nothing else
+told the operator an upload was waiting, and unchecked ones reach the customer after 48 hours.
+A customer's upload saved into Processing (the generic `POST /api/tables/invoices`; never the
+operator's own upload while viewing as) runs `noticeInvoicesWaiting()` after the response
+(`waitUntil`). It emails `OPERATOR_NOTICE_TO` = hello@foodnance.com — business, the waiting
+invoices (supplier · number · total, uploaded at), when the first is released unchecked, a link
+to `/admin`, all times in **Japan time** (the operator lives there); `[STAGING]` in the subject
+on staging. **One email per batch, not per upload:** send unless an email already went out at
+or after the oldest invoice still waiting. So more uploads while those wait send nothing; once
+all are released or deleted the next upload emails again; releasing only the older ones leaves
+no later upload unannounced. Every attempt is a row in **`operator_notices`** (tenant table,
+in `PURGE_TABLES`, never in `ALLOWED_TABLES`), written as `'sending'` by the same INSERT …
+SELECT that checks the rule (two uploads at once can't both email), then `'sent'` / `'failed'`
+with the error. Only `'sent'`, or `'sending'` younger than 10 minutes, counts as told, so a
+failed email is retried on the next upload. Never throws, never fails an upload. Uploads that go
+straight to Action Required (after the first month) send nothing. **Apply `0070` before
+deploying** (it only creates the table). `npm run test:operator-notice` (needs the sandbox; it
+has no Resend key, so it reads the `operator_notices` rows; the email itself was checked on
+staging 2026-12-17).
+
 ### Account start date — "accept invoices from" (added 2026-10-03, migration `0058`)
 
 A new account only takes invoices dated **on or after 7 days before its owner first

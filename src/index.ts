@@ -3924,7 +3924,7 @@ const PURGE_TABLES = [
   'suppliers', 'categories', 'units', 'vendor_fee_templates',
   'sales_monthly', 'operating_expenses', 'recurring_expenses', 'spread_expenses',
   'labor_periods',
-  'billing_events',
+  'billing_events', 'operator_notices',
 ]
 
 // Irreversible. Guarded three ways, because the cost of doing this to the wrong
@@ -4187,6 +4187,99 @@ async function releaseOverdueInvoices(c: any, orgId: string | null | undefined):
   }
 }
 
+// ─── "Invoices to check" — email to the operator (migration 0070) ─────
+// Nothing else tells the operator a customer has uploaded an invoice that
+// waits in Processing, and unchecked ones reach the customer on their own after
+// AUTO_RELEASE_HOURS. So: one email when a business's queue goes from "nothing
+// we were told about" to "something waiting". The rule, per business: send
+// unless an email already went out at or after the oldest invoice still
+// waiting. So more uploads while those wait send nothing; once they are all
+// released (or deleted), the next upload emails again; and if the operator
+// releases only the older ones, an upload that came in after the email is not
+// left unannounced.
+//
+// The operator_notices row is written first ('sending') in the same statement
+// that checks the rule, so two uploads in the same moment cannot both email.
+// Only 'sent' — or a 'sending' younger than 10 minutes, still in flight —
+// counts as told: a failed email is tried again on the next upload instead of
+// going quiet. Runs after the response (waitUntil) and never throws: an email
+// problem must never fail an upload.
+const OPERATOR_NOTICE_TO = 'hello@foodnance.com'
+const OPERATOR_NOTICE_LIST_MAX = 10
+
+// The operator lives in Japan, so the email's times are Japan time.
+const sqliteUtcMs = (s: string): number => Date.parse(String(s).replace(' ', 'T') + 'Z')
+function japanTime(ms: number): string {
+  if (isNaN(ms)) return 'unknown time'
+  return new Date(ms).toLocaleString('en-GB', {
+    timeZone: 'Asia/Tokyo', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', hour12: false,
+  })
+}
+
+async function noticeInvoicesWaiting(env: Bindings, orgId: string, baseUrl: string): Promise<void> {
+  try {
+    const claimId = uid()
+    const claim = await env.DB.prepare(
+      `INSERT INTO operator_notices (id, org_id, kind, status)
+       SELECT ?, ?, 'invoices_waiting', 'sending'
+        WHERE EXISTS (SELECT 1 FROM invoices
+                       WHERE org_id IS ? AND status = 'Processing' AND voided_at IS NULL)
+          AND NOT EXISTS (
+            SELECT 1 FROM operator_notices n
+             WHERE n.org_id IS ? AND n.kind = 'invoices_waiting'
+               AND (n.status = 'sent' OR (n.status = 'sending' AND n.created_at > datetime('now', '-10 minutes')))
+               AND n.created_at >= (SELECT MIN(created_at) FROM invoices
+                                     WHERE org_id IS ? AND status = 'Processing' AND voided_at IS NULL))`,
+    ).bind(claimId, orgId, orgId, orgId, orgId).run()
+    if (claim.meta?.changes !== 1) return
+
+    let result: { ok: boolean; error?: string } = { ok: false, error: 'not sent' }
+    try {
+      const org = await env.DB.prepare('SELECT name FROM organizations WHERE id = ?')
+        .bind(orgId).first<{ name: string }>()
+      const waiting = (await env.DB.prepare(
+        `SELECT vendor, invoice_number, total, created_at FROM invoices
+          WHERE org_id IS ? AND status = 'Processing' AND voided_at IS NULL
+          ORDER BY created_at, id`,
+      ).bind(orgId).all<{ vendor: string | null; invoice_number: string | null; total: number | null; created_at: string }>()).results || []
+      const name = org?.name || 'A customer'
+      const count = waiting.length
+      const releaseAt = count ? japanTime(sqliteUtcMs(waiting[0].created_at) + AUTO_RELEASE_HOURS * 3600000) : ''
+      const listed = waiting.slice(0, OPERATOR_NOTICE_LIST_MAX).map(w => {
+        const parts = [String(w.vendor || '').trim() || 'Supplier not read yet']
+        if (String(w.invoice_number || '').trim()) parts.push(`#${String(w.invoice_number).trim()}`)
+        if (Number(w.total) > 0) parts.push(`$${Number(w.total).toFixed(2)}`)
+        return `• ${parts.join(' · ')} (uploaded ${japanTime(sqliteUtcMs(w.created_at))})`
+      })
+      if (count > OPERATOR_NOTICE_LIST_MAX) listed.push(`• …and ${count - OPERATOR_NOTICE_LIST_MAX} more`)
+      const lines = [
+        count === 1 ? `${name} has uploaded an invoice for you to check.` : `${name} has ${count} invoices waiting for you to check.`,
+        '',
+        ...listed,
+        '',
+        count === 0 ? 'They have already been dealt with.'
+          : count === 1 ? `If nobody checks it, it goes to the customer unchecked from ${releaseAt} (Japan time).`
+          : `If nobody checks them, the first goes to the customer unchecked from ${releaseAt} (Japan time).`,
+        `Check ${count === 1 ? 'it' : 'them'} on the admin screen: ${baseUrl}/admin`,
+        '',
+        `More uploads from ${name} send no further email until the ones waiting now have been checked.`,
+      ]
+      const text = lines.join('\n')
+      const html = lines.map(l => (l ? `<p style="margin:0 0 4px">${escHtml(l)}</p>` : '<br>')).join('')
+      const stage = env.APP_ENV === 'staging' ? '[STAGING] ' : ''
+      result = await sendEmail(env, { to: OPERATOR_NOTICE_TO, subject: `${stage}Invoices to check: ${name}`, html, text })
+    } catch (e) {
+      result = { ok: false, error: e instanceof Error ? e.message : String(e) }
+    }
+    await env.DB.prepare(
+      `UPDATE operator_notices SET status = ?, error = ? WHERE id = ? AND org_id IS ?`,
+    ).bind(result.ok ? 'sent' : 'failed', result.ok ? null : String(result.error || 'unknown').slice(0, 300), claimId, orgId).run()
+    if (!result.ok) console.error('noticeInvoicesWaiting: not sent', orgId, result.error)
+  } catch (e) {
+    console.error('noticeInvoicesWaiting: failed', orgId, e)
+  }
+}
+
 // ─── Invoice lifecycle — the server owns invoices.status ──────
 // Invoices are written through the generic table routes, which take any column
 // the browser sends. Without this, a status was whatever the client said: a
@@ -4293,6 +4386,17 @@ app.post('/api/tables/:table', async (c) => {
     `INSERT INTO ${table} (${keys.join(',')}) VALUES (${keys.map(() => '?').join(',')})`
   ).bind(...vals).run()
   const insertedId = INTEGER_PK_TABLES.includes(table) ? result.meta.last_row_id : body.id
+  // A customer's upload that waits for the operator's check: email the
+  // operator (noticeInvoicesWaiting decides whether this one is news). Not for
+  // the operator's own uploads while viewing as the business.
+  if (table === 'invoices' && body.status === 'Processing' && body.org_id) {
+    const me = c.get('user') as SessionUser | undefined
+    if (me?.role !== 'super_admin') {
+      const base = String(c.env.PUBLIC_URL || new URL(c.req.url).origin).replace(/\/+$/, '')
+      const notice = noticeInvoicesWaiting(c.env, String(body.org_id), base)
+      try { c.executionCtx.waitUntil(notice) } catch (_) { await notice }
+    }
+  }
   return c.json({ id: insertedId, ...body }, 201)
 })
 
