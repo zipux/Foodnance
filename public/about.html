@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Added 2026-12-17: answers "who is behind this, and what if it closes?"
+       Every promise here must match terms.html (14 days' notice, last payment
+       refunded, 30 days to export), privacy.html (s.6 retention, s.8 security)
+       and docs/notes/invoices.md (first-month check). Change them together. -->
+
+  <title>About Foodnance — Built by a Restaurant Manager</title>
+  <meta name="description" content="Who builds Foodnance, what a small independent company means for you, how to download all your data at any time, and what happens if Foodnance ever closes." />
+  <link rel="canonical" href="https://foodnance.com/about" />
+  <meta name="theme-color" content="#0369a1" />
+
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+  <link rel="mask-icon" href="/favicon.svg?v=2" color="#0369a1" />
+  <link rel="icon" type="image/x-icon" sizes="48x48" href="/favicon.ico?v=2" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Foodnance" />
+  <meta property="og:locale" content="en_CA" />
+  <meta property="og:url" content="https://foodnance.com/about" />
+  <meta property="og:title" content="About Foodnance — Built by a Restaurant Manager" />
+  <meta property="og:description" content="Who builds Foodnance, how your data stays yours, and what happens if Foodnance ever closes." />
+  <meta property="og:image" content="https://foodnance.com/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Foodnance logo: a gold chef's hat with a bar chart. Food meets profit." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://foodnance.com/og-image.png" />
+  <meta name="twitter:title" content="About Foodnance — Built by a Restaurant Manager" />
+  <meta name="twitter:description" content="Who builds Foodnance, how your data stays yours, and what happens if Foodnance ever closes." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,560;9..144,620&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "AboutPage",
+        "@id": "https://foodnance.com/about#page",
+        "url": "https://foodnance.com/about",
+        "name": "About Foodnance",
+        "isPartOf": { "@id": "https://foodnance.com/#website" },
+        "about": { "@id": "https://foodnance.com/#org" },
+        "breadcrumb": { "@id": "https://foodnance.com/about#breadcrumb" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://foodnance.com/about#breadcrumb",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://foodnance.com/" },
+          { "@type": "ListItem", "position": 2, "name": "About", "item": "https://foodnance.com/about" }
+        ]
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://foodnance.com/#org",
+        "name": "Foodnance",
+        "url": "https://foodnance.com/",
+        "email": "hello@foodnance.com",
+        "founder": { "@id": "https://foodnance.com/about#founder" }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://foodnance.com/about#founder",
+        "name": "Simone Isonni",
+        "jobTitle": "Founder",
+        "worksFor": { "@id": "https://foodnance.com/#org" },
+        "description": "Restaurant manager with over ten years of kitchen experience, including as a manager at Nicli Pizzeria in Vancouver."
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    /* Standalone like refund-policy.html: no shared stylesheet, tokens copied from it. */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --primary:    #0369a1;
+      --primary-d:  #075985;
+      --nav-bg:     #0f172a;
+      --nav-bg-d:   #1e293b;
+      --bg:         #faf9f6;
+      --bg-alt:     #f3f1ec;
+      --border:     #e4e0d8;
+      --text:       #171512;
+      --text-muted: #6b6659;
+      --radius:     12px;
+      --radius-sm:  6px;
+      --shadow:     0 2px 16px rgba(0,0,0,.06);
+      --maxw:       1080px;
+      --maxw-prose: 700px;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+      color: var(--text); background: var(--bg);
+      font-size: 16px; line-height: 1.65; -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 1.25rem; }
+    .prose { max-width: var(--maxw-prose); margin: 0 auto; padding: 0 1.25rem; }
+    .ic { height: 1em; fill: currentColor; vertical-align: -.125em; flex: none; }
+    .kicker { font-family: 'IBM Plex Mono', monospace; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+
+    /* ===== NAV (same as refund-policy.html) ===== */
+    header.nav {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(250,249,246,.88); backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: var(--maxw); margin: 0 auto; padding: .85rem 1.25rem;
+      display: flex; align-items: center; gap: 1rem;
+    }
+    .brand {
+      display: flex; align-items: center; gap: .55rem;
+      font-weight: 700; font-size: 1.15rem; letter-spacing: -.01em;
+      color: var(--text); text-decoration: none;
+    }
+    .brand .ic { color: var(--primary); }
+    .brand-logo { display: block; height: 52px; width: auto; }
+    @media (max-width: 430px) { .brand-logo { height: 38px; } }
+    .nav-spacer { flex: 1; }
+    .nav-link {
+      color: var(--text-muted); text-decoration: none; font-size: .92rem;
+      font-weight: 500; padding: .4rem .6rem; border-radius: 6px;
+      white-space: nowrap;
+    }
+    .nav-link:hover { color: var(--text); background: var(--bg-alt); }
+    .nav-link[aria-current="page"] { color: var(--text); font-weight: 600; }
+    .nav-toggle { display: none; }
+    .nav-menu { display: none; }
+
+    /* ===== BUTTONS ===== */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+      font-family: inherit; font-size: .93rem; font-weight: 600;
+      padding: .7rem 1.2rem; border-radius: var(--radius-sm);
+      text-decoration: none; border: 1px solid transparent; cursor: pointer;
+      transition: background .15s ease; white-space: nowrap;
+    }
+    .btn-lg { font-size: 1rem; padding: .85rem 1.5rem; }
+    .btn-primary { background: var(--nav-bg); color: #fff; }
+    .btn-primary:hover { background: var(--nav-bg-d); }
+    .btn-ghost { background: #fff; color: var(--text); border-color: var(--border); }
+    .btn-ghost:hover { background: var(--bg-alt); }
+    .btn:focus-visible, .nav-link:focus-visible, .brand:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+
+    /* ===== HERO ===== */
+    .hero { padding: 4rem 0 1.6rem; text-align: center; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: .5rem;
+      color: var(--primary); margin-bottom: 1.2rem;
+    }
+    .eyebrow .rule { width: 22px; height: 1px; background: var(--primary); display: inline-block; }
+    .eyebrow .kicker { font-size: .72rem; }
+    h1 {
+      font-family: 'Fraunces', Georgia, serif; font-weight: 600;
+      font-size: clamp(1.9rem, 4.6vw, 2.8rem); line-height: 1.14; letter-spacing: -.01em;
+      max-width: 22ch; margin: 0 auto 1rem;
+    }
+    .sub { font-size: clamp(.98rem, 2.2vw, 1.06rem); color: var(--text-muted); max-width: 54ch; margin: 0 auto; }
+
+    /* ===== SUMMARY CARD ===== */
+    .summary {
+      background: #fff; border: 1px solid var(--border); border-radius: var(--radius);
+      box-shadow: var(--shadow); padding: 1.6rem 1.8rem; margin: 2rem auto 0;
+    }
+    .summary h2 { font-size: .8rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--primary); margin-bottom: .9rem; }
+    .summary ul { list-style: none; display: grid; gap: .7rem; font-size: .95rem; text-align: left; }
+    .summary li { display: flex; gap: .65rem; align-items: flex-start; }
+    .summary .ic { color: var(--primary); margin-top: .3em; }
+
+    /* ===== BODY ===== */
+    .policy { padding: 3rem 0 1rem; }
+    .policy h2 {
+      font-family: 'Fraunces', Georgia, serif; font-weight: 600;
+      font-size: clamp(1.2rem, 2.6vw, 1.5rem); letter-spacing: -.01em;
+      line-height: 1.25; margin: 2.4rem 0 .7rem;
+    }
+    .policy h2:first-child { margin-top: 0; }
+    .policy p { margin-bottom: .9rem; color: var(--text); }
+    .policy p.muted { color: var(--text-muted); font-size: .92rem; }
+    .policy strong { font-weight: 600; }
+    .policy a { color: var(--primary); }
+    .policy ul { padding-left: 1.25rem; margin-bottom: .9rem; }
+    .policy li { margin-bottom: .5rem; }
+    .policy li::marker { color: var(--primary); }
+    .signoff { margin-top: 1.4rem; color: var(--text-muted); }
+    .signoff strong { color: var(--text); }
+
+    /* ===== FINAL CTA ===== */
+    .final {
+      background: #fff; border: 1px solid var(--border); border-radius: var(--radius);
+      box-shadow: var(--shadow); padding: 2rem 1.8rem; margin: 2.5rem auto 4rem; text-align: center;
+    }
+    .final h2 {
+      font-family: 'Fraunces', Georgia, serif; font-weight: 600;
+      font-size: clamp(1.3rem, 3vw, 1.7rem); line-height: 1.2; margin-bottom: .6rem;
+    }
+    .final p { color: var(--text-muted); max-width: 46ch; margin: 0 auto 1.3rem; }
+    .final .actions { display: flex; gap: .7rem; justify-content: center; flex-wrap: wrap; }
+    .final a:not(.btn) { color: var(--primary); }
+    .final .note { font-size: .88rem; margin: 1.1rem auto 0; }
+
+    /* ===== FOOTER ===== */
+    footer { border-top: 1px solid var(--border); padding: 2rem 0; font-size: .86rem; color: var(--text-muted); }
+    .foot-inner { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+    footer a { color: var(--text-muted); text-decoration: none; }
+    footer a:hover { color: var(--text); text-decoration: underline; }
+
+    @media (max-width: 640px) {
+      .hero { padding: 2.8rem 0 1.2rem; }
+      .policy { padding: 2rem 0 .5rem; }
+      .summary { padding: 1.3rem 1.4rem; }
+      .final { padding: 1.6rem 1.3rem; margin-bottom: 3rem; }
+      .nav-inner { padding: .7rem 1rem; gap: .4rem; }
+      .brand { font-size: 1.05rem; }
+      .nav-anchor { display: none; }
+      .nav-inner .btn { padding: .5rem .85rem; font-size: .88rem; }
+
+      .nav-toggle {
+        display: inline-flex; align-items: center; justify-content: center;
+        width: 2.2rem; height: 2.2rem; margin-right: -.3rem;
+        background: none; border: none; border-radius: 6px;
+        color: var(--text); cursor: pointer; flex: none;
+      }
+      .nav-toggle:hover { background: var(--bg-alt); }
+      .nav-toggle .ic { width: 1.1rem; height: 1.1rem; }
+      .nav-toggle .ic-close { display: none; }
+      .nav-toggle[aria-expanded="true"] .ic-open { display: none; }
+      .nav-toggle[aria-expanded="true"] .ic-close { display: block; }
+
+      .nav-menu.open {
+        display: flex; flex-direction: column; gap: .1rem;
+        position: absolute; top: 100%; left: 0; right: 0;
+        background: #faf9f6; border-bottom: 1px solid var(--border);
+        padding: .5rem 1rem 1rem;
+        box-shadow: 0 16px 28px rgba(15,23,42,.1);
+      }
+      .nav-menu .nav-link { padding: .75rem .5rem; font-size: .98rem; }
+    }
+    @media (max-width: 359px) {
+      .nav-login { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Icons: Font Awesome Free 6.4.0 by @fontawesome, https://fontawesome.com/license/free
+       (icons CC BY 4.0). Inlined so the page loads no icon font. -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="i-check" viewBox="0 0 448 512"><path d="M438.6 105.4c12.5 12.5 12.5 32.8 0 45.3l-256 256c-12.5 12.5-32.8 12.5-45.3 0l-128-128c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0L160 338.7 393.4 105.4c12.5-12.5 32.8-12.5 45.3 0z"/></symbol>
+    <symbol id="i-bars" viewBox="0 0 448 512"><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></symbol>
+    <symbol id="i-xmark" viewBox="0 0 384 512"><path d="M342.6 150.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L192 210.7 86.6 105.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L146.7 256 41.4 361.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L192 301.3 297.4 406.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L237.3 256 342.6 150.6z"/></symbol>
+    <symbol id="i-envelope" viewBox="0 0 512 512"><path d="M48 64C21.5 64 0 85.5 0 112c0 15.1 7.1 29.3 19.2 38.4L236.8 313.6c11.4 8.5 27 8.5 38.4 0L492.8 150.4c12.1-9.1 19.2-23.3 19.2-38.4c0-26.5-21.5-48-48-48H48zM0 176V384c0 35.3 28.7 64 64 64H448c35.3 0 64-28.7 64-64V176L294.4 339.2c-22.8 17.1-54 17.1-76.8 0L0 176z"/></symbol>
+  </svg>
+
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="/"><picture><source media="(max-width: 430px)" srcset="/logo/foodnance-icon.svg"><img class="brand-logo" src="/logo/foodnance-logo-horizontal-tagline.svg" width="219" height="52" alt="Foodnance, food meets profit"></picture></a>
+      <div class="nav-spacer"></div>
+      <a class="nav-link nav-anchor" href="/#features">Features</a>
+      <a class="nav-link nav-anchor" href="/food-cost-calculator">Food cost calculator</a>
+      <a class="nav-link nav-anchor" href="/pricing">Pricing</a>
+      <a class="nav-link nav-anchor" href="/#faq">FAQ</a>
+      <a class="nav-link nav-login" href="/login">Log in</a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navMenu" aria-label="Open menu">
+        <svg class="ic ic-open" aria-hidden="true" focusable="false"><use href="#i-bars"/></svg>
+        <svg class="ic ic-close" aria-hidden="true" focusable="false"><use href="#i-xmark"/></svg>
+      </button>
+      <a class="btn btn-primary js-request-access" href="mailto:hello@foodnance.com?subject=Foodnance%20—%20request%20access&body=Hi%20Simone%2C%0A%0AI%27d%20like%20early%20access%20to%20Foodnance.%0A%0ABusiness%20name%3A%20%0AType%20(restaurant%20%2F%20bakery%20%2F%20commissary)%3A%20%0ARough%20number%20of%20invoices%20per%20week%3A%20%0ATill%20%2F%20POS%20you%20use%3A%20%0A%0AThanks!">Request access</a>
+    </div>
+    <nav class="nav-menu" id="navMenu" aria-label="Mobile">
+      <a class="nav-link" href="/#features">Features</a>
+      <a class="nav-link" href="/food-cost-calculator">Food cost calculator</a>
+      <a class="nav-link" href="/pricing">Pricing</a>
+      <a class="nav-link" href="/#faq">FAQ</a>
+      <a class="nav-link" href="/login">Log in</a>
+    </nav>
+  </header>
+
+  <script>
+    (function () {
+      var toggle = document.getElementById('navToggle');
+      var menu = document.getElementById('navMenu');
+      if (!toggle || !menu) return;
+      function close() { menu.classList.remove('open'); toggle.setAttribute('aria-expanded', 'false'); }
+      function open() { menu.classList.add('open'); toggle.setAttribute('aria-expanded', 'true'); }
+      toggle.addEventListener('click', function () {
+        if (menu.classList.contains('open')) close(); else open();
+      });
+      menu.addEventListener('click', function (e) { if (e.target.tagName === 'A') close(); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+      document.addEventListener('click', function (e) {
+        if (!menu.classList.contains('open')) return;
+        if (!menu.contains(e.target) && !toggle.contains(e.target)) close();
+      });
+      window.addEventListener('resize', function () { if (window.innerWidth > 640) close(); });
+    })();
+  </script>
+
+  <main>
+  <!-- ══ HERO ══ -->
+  <div class="hero wrap">
+    <div class="eyebrow"><span class="rule"></span><span class="kicker">About</span></div>
+    <h1>Built by a restaurant manager, for independent kitchens</h1>
+    <p class="sub">Foodnance is a small, independent company. This page tells you who builds it, what that means for you, and what happens to your data.</p>
+
+    <div class="summary prose">
+      <h2>The short version</h2>
+      <ul>
+        <li><svg class="ic" style="width:.875em" aria-hidden="true" focusable="false"><use href="#i-check"/></svg> <span>Foodnance is built by Simone Isonni, a restaurant manager with over ten years of kitchen experience.</span></li>
+        <li><svg class="ic" style="width:.875em" aria-hidden="true" focusable="false"><use href="#i-check"/></svg> <span>When you write to Foodnance, you reach the person who builds it. Every email gets an answer within 24 hours.</span></li>
+        <li><svg class="ic" style="width:.875em" aria-hidden="true" focusable="false"><use href="#i-check"/></svg> <span>No contract. You pay month to month and can cancel any time.</span></li>
+        <li><svg class="ic" style="width:.875em" aria-hidden="true" focusable="false"><use href="#i-check"/></svg> <span>You can download all your data, whenever you like, from Settings.</span></li>
+        <li><svg class="ic" style="width:.875em" aria-hidden="true" focusable="false"><use href="#i-check"/></svg> <span>If Foodnance ever closes, you get 14 days&rsquo; notice, your last payment back, and 30 days to download your data.</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ══ BODY ══ -->
+  <div class="policy prose">
+    <h2>Who builds Foodnance</h2>
+    <p>I&rsquo;m Simone Isonni. I&rsquo;ve worked in kitchens for over ten years, including as a manager at Nicli Pizzeria in Vancouver.</p>
+    <p>At Nicli, our fior di latte went from $39 to $45 a case from one delivery to the next. I caught it that same week only because of a tool I had built to read our supplier invoices. In a pizzeria, a few ingredients decide most of the margin, so a price change like that touches almost every dish on the menu.</p>
+    <p>That tool is now Foodnance. You photograph a supplier invoice, Foodnance reads it, and the cost of every recipe and dish that uses those ingredients updates by itself. It is made for independent restaurants, bakeries and caf&eacute;s that buy from several suppliers and don&rsquo;t have time to re-cost their menu by hand.</p>
+
+    <h2>A small company, and what that means for you</h2>
+    <p>Foodnance is not a big software company with a call centre. That has some real advantages for an independent kitchen:</p>
+    <ul>
+      <li><strong>You talk to the person who builds it.</strong> Questions, problems and ideas come straight to me at <a href="mailto:hello@foodnance.com">hello@foodnance.com</a>, and I answer within 24 hours.</li>
+      <li><strong>Help getting started.</strong> I help you set up your account, so you aren&rsquo;t left to work it out alone.</li>
+      <li><strong>Your first month&rsquo;s invoices are checked twice.</strong> For your first month, I look over each invoice Foodnance reads before it reaches you, to catch reading mistakes early. It reaches you within 48 hours, and you can still correct any line yourself.</li>
+      <li><strong>Your requests matter.</strong> If something is missing for your kitchen, tell me. Requests go straight to the person who decides what gets built next.</li>
+    </ul>
+
+    <h2>Your data stays yours</h2>
+    <ul>
+      <li><strong>Download everything, any time.</strong> In Settings, under Your data, owners and managers can download one Excel file with your products, price history, suppliers, invoices, recipes, dish costs and more, plus your invoice photos as one download per month. It works even if your account is paused.</li>
+      <li><strong>No contract.</strong> Foodnance is month to month. If you cancel, billing stops and you keep access until the end of the month you&rsquo;ve paid for.</li>
+      <li><strong>After you leave.</strong> When an account closes, we keep its data for 30 days so you can still get a copy, and then delete it permanently.</li>
+    </ul>
+
+    <h2>If Foodnance ever closes</h2>
+    <p>You shouldn&rsquo;t have to take a small company&rsquo;s future on trust, so this is written into our <a href="/terms">Terms of Service</a>. If we ever end the service:</p>
+    <ul>
+      <li>you get at least <strong>14 days&rsquo; notice</strong> by email;</li>
+      <li>your <strong>most recent monthly payment is refunded in full</strong>;</li>
+      <li>your data is kept for <strong>30 days</strong> afterwards, so you can download it.</li>
+    </ul>
+    <p>And you don&rsquo;t have to wait for any of that: the download in Settings works today, so you can keep your own copy whenever you like.</p>
+
+    <h2>How your information is looked after</h2>
+    <ul>
+      <li>Each business&rsquo;s data is kept separate from every other business.</li>
+      <li>Everyone on your team has their own login, and you choose what managers and kitchen staff can see.</li>
+      <li>Passwords are stored one-way scrambled, never as plain text, and everything you send travels over an encrypted connection.</li>
+      <li>Card payments are handled by Paddle, our payment provider. Foodnance never sees or stores your card number.</li>
+      <li>Invoices are read by AI through Anthropic&rsquo;s commercial service, whose terms do not allow it to train its models on them. The AI can make mistakes, so you can always see what it read and correct any line.</li>
+    </ul>
+    <p class="muted">The full details are in our <a href="/privacy">Privacy Policy</a>.</p>
+
+    <p class="signoff"><strong>Simone Isonni</strong><br />Founder of Foodnance</p>
+  </div>
+
+  <!-- ══ FINAL CTA ══ -->
+  <div class="prose">
+    <div class="final">
+      <h2>Questions before you start?</h2>
+      <p>Email me and I&rsquo;ll answer within 24 hours. If you&rsquo;d like to see Foodnance first, I can show you a 20-minute demo on a sample restaurant.</p>
+      <div class="actions">
+        <a class="btn btn-primary btn-lg js-request-access" href="mailto:hello@foodnance.com?subject=Foodnance%20—%20request%20access&body=Hi%20Simone%2C%0A%0AI%27d%20like%20early%20access%20to%20Foodnance.%0A%0ABusiness%20name%3A%20%0AType%20(restaurant%20%2F%20bakery%20%2F%20commissary)%3A%20%0ARough%20number%20of%20invoices%20per%20week%3A%20%0ATill%20%2F%20POS%20you%20use%3A%20%0A%0AThanks!">Request access</a>
+        <a class="btn btn-ghost btn-lg" href="mailto:hello@foodnance.com?subject=Question%20about%20Foodnance"><svg class="ic" style="width:1em" aria-hidden="true" focusable="false"><use href="#i-envelope"/></svg> Email me</a>
+      </div>
+      <p class="note">hello@foodnance.com</p>
+    </div>
+  </div>
+  </main>
+
+  <footer>
+    <div class="wrap foot-inner">
+      <a class="brand" href="/" style="font-size:1rem"><img class="brand-logo" src="/logo/foodnance-logo.svg" width="230" height="134" alt="Foodnance, food meets profit" style="width:230px;height:auto"></a>
+      <div class="nav-spacer"></div>
+      <span>&copy; 2026 Foodnance</span>
+      <a href="/">Home</a>
+      <a href="/pricing">Pricing</a>
+      <a href="/food-cost-calculator">Food cost calculator</a>
+      <a href="/menu-pricing-calculator">Menu pricing calculator</a>
+      <a href="/food-cost-calculator-excel">Excel template</a>
+      <a href="/about">About</a>
+      <a href="/login">Log in</a>
+      <a href="/refund-policy">Refund policy</a>
+      <a href="/terms">Terms</a>
+      <a href="/privacy">Privacy</a>
+      <a href="mailto:hello@foodnance.com">Contact</a>
+    </div>
+  </footer>
+
+  <script src="/static/env-banner.js?v=20260807-2"></script>
+  <script src="/static/analytics.js?v=20261008-1"></script>
+  <script src="/static/request-access.js?v=20261012-1"></script>
+</body>
+</html>
