@@ -18,6 +18,18 @@
     <image:image>
       <image:loc>https://foodnance.com/logo/foodnance-logo.jpg</image:loc>
     </image:image>
+    <image:image>
+      <image:loc>https://foodnance.com/screens/foodnance-dish-cost-lemon-tart-1140.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://foodnance.com/screens/foodnance-recipe-cost-minestrone-1116.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://foodnance.com/screens/foodnance-price-movers-lemons-1480.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://foodnance.com/screens/foodnance-pnl-food-cost-waste-1066.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://foodnance.com/pricing</loc>

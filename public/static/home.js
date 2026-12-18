@@ -1270,7 +1270,7 @@ async function loadPnlTile() {
          <span style="font-size:1.25rem;font-weight:800;font-family:ui-monospace,monospace;color:${color}">${value}</span>
        </span>`;
 
-    const money = n => (n < 0 ? '-$' : '$') + Math.abs(n).toFixed(2);
+    const money = n => (n < 0 ? '-$' : '$') + Math.abs(n).toLocaleString('en-CA', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     // Small print: which food cost this is, and why profit may be blank.
     const noteBits = [p.basis === 'cogs'
       ? 'Food and drinks: what was used, from your stock counts.'

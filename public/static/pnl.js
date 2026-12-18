@@ -296,7 +296,7 @@ function wasteBlocksHtml(w, useCogs, pct, sales) {
 
 function fmtMoney(n) {
   const num = parseFloat(n) || 0;
-  return (num < 0 ? '-$' : '$') + Math.abs(num).toFixed(2);
+  return (num < 0 ? '-$' : '$') + Math.abs(num).toLocaleString('en-CA', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 }
 
 // The day number and the by-days shares are the shared ones in utils.js (see

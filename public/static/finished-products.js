@@ -1190,15 +1190,20 @@ async function openFpDetail(id) {
       <div class="detail-section-title">Recipes Used</div>
       <div class="table-scroll">
         <table class="data-table">
-          <thead><tr><th>Recipe</th><th>Qty (batches)</th><th>Line Cost</th></tr></thead>
+          <thead><tr><th>Recipe</th><th>Qty</th><th>Unit</th><th>Line Cost</th></tr></thead>
           <tbody>
-            ${recipeItems.map(it => `
+            ${recipeItems.map(it => {
+              const rc = fpCostIndex.recipe.get(it.ref_id);
+              // Same fallback as liveRecipeLineCost: no unit means the recipe's own yield unit.
+              const unit = String(it.unit || (rc && rc.yield_unit) || 'kg').trim() || 'kg';
+              return `
               <tr>
                 <td><span class="fp-type-badge recipe">Recipe</span> <strong>${esc(it.ref_name)}</strong></td>
                 <td>${it.quantity}</td>
-                <td><strong>${fmtLiveLine(liveRecipeLineCost(fpCostIndex.recipe.get(it.ref_id), it.quantity, it.unit))}</strong></td>
+                <td>${esc(unit)}</td>
+                <td><strong>${fmtLiveLine(liveRecipeLineCost(rc, it.quantity, it.unit))}</strong></td>
               </tr>
-            `).join('')}
+            `;}).join('')}
           </tbody>
         </table>
       </div>

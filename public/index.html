@@ -64,6 +64,12 @@
         "operatingSystem": "Web browser",
         "url": "https://foodnance.com/",
         "image": "https://foodnance.com/logo/foodnance-logo.jpg",
+        "screenshot": [
+          "https://foodnance.com/screens/foodnance-dish-cost-lemon-tart-1140.webp",
+          "https://foodnance.com/screens/foodnance-recipe-cost-minestrone-1116.webp",
+          "https://foodnance.com/screens/foodnance-price-movers-lemons-1480.webp",
+          "https://foodnance.com/screens/foodnance-pnl-food-cost-waste-1066.webp"
+        ],
         "publisher": { "@id": "https://foodnance.com/#org" },
         "areaServed": { "@type": "Country", "name": "Canada" },
         "description": "Foodnance reads your supplier invoices and turns them into true food cost: live recipe and finished-product costing, per-vendor price comparison, stock takes with variance, and a P&L with true COGS.",
@@ -405,6 +411,23 @@
     .card h3 { font-size: 1.05rem; font-weight: 600; margin-bottom: .4rem; letter-spacing: -.005em; }
     .card p { font-size: .9rem; color: var(--text-muted); }
 
+    /* ===== SCREENS — real app screens, text beside each, sides alternate ===== */
+    .shots { display: grid; gap: 4rem; }
+    .shot-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 2.75rem; align-items: center; }
+    .shot-row.flip { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+    .shot-row.flip .shot { order: -1; }
+    /* The wide screen gets the full width, text above it: beside text it is too small to read. */
+    .shot-row.wide { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+    .shot-row.wide .shot-text p { max-width: 62ch; }
+    .shot-text .mark { display: flex; align-items: center; gap: .5rem; color: var(--primary); margin-bottom: .7rem; }
+    .shot-text .mark .kicker { font-size: .68rem; }
+    .shot-text h3 { font-size: 1.2rem; font-weight: 600; margin-bottom: .5rem; letter-spacing: -.005em; }
+    .shot-text p { font-size: .95rem; color: var(--text-muted); max-width: 42ch; }
+    .shot { margin: 0; width: 100%; max-width: 500px; justify-self: center; }
+    .shot-row.wide .shot { max-width: none; }
+    .shot a { display: block; cursor: zoom-in; }
+    .shot img { display: block; width: 100%; height: auto; background: #fff; border: 1px solid var(--border); border-radius: 8px; box-shadow: var(--shadow); }
+
     /* ===== STEPS — outlined numeral, not a filled gradient disc ===== */
     .steps { display: grid; gap: 1.8rem; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); counter-reset: step; }
     .step { position: relative; padding-top: 3rem; }
@@ -475,6 +498,9 @@
     @media (max-width: 760px) {
       .hero-row { flex-direction: column; }
       .hero-preview { border-left: none; border-top: 1px solid var(--border); padding-left: 0; padding-top: 1.4rem; max-width: none; }
+      .shots { gap: 3rem; }
+      .shot-row, .shot-row.flip, .shot-row.wide { grid-template-columns: minmax(0, 1fr); gap: 1.2rem; }
+      .shot-row.flip .shot { order: 0; }
     }
     @media (max-width: 640px) {
       .hero { padding: 3rem 0 2rem; }
@@ -680,6 +706,94 @@
           <h3>Certifications that don't lapse</h3>
           <p>Track food-safety certificates per staff member and get told what's expiring
              before an inspector is the one who notices.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ SCREENS ══
+       Real Foodnance screens captured from the demo restaurant on staging:
+       made-up data, not a customer's. Each picture has two sizes (600 wide and
+       full width); retake both together and keep the numbers in the text and
+       the alt text the same as the picture. -->
+  <section id="screens">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>A look inside Foodnance</h2>
+        <p>Real screens from the app. They show our demo restaurant, so the dishes and
+           numbers are made up, but every cost and total is worked out by Foodnance itself.</p>
+      </div>
+
+      <div class="shots">
+        <div class="shot-row">
+          <div class="shot-text">
+            <div class="mark"><svg class="ic" style="width:.8em" aria-hidden="true" focusable="false"><use href="#i-utensils"/></svg><span class="kicker">Dish cost</span></div>
+            <h3>What every plate really costs</h3>
+            <p>A lemon tart made from three prep recipes: pastry, lemon curd and whipped
+               mascarpone. Foodnance prices each one from your latest invoices: $1.69 a plate,
+               so $8.31 profit on a $10 price.</p>
+          </div>
+          <figure class="shot">
+            <a href="/screens/foodnance-dish-cost-lemon-tart-1140.webp" title="Open the full-size screen">
+              <img src="/screens/foodnance-dish-cost-lemon-tart-600.webp"
+                   srcset="/screens/foodnance-dish-cost-lemon-tart-600.webp 600w, /screens/foodnance-dish-cost-lemon-tart-1140.webp 1140w"
+                   sizes="(max-width: 760px) 92vw, 500px" width="600" height="563" loading="lazy" decoding="async"
+                   alt="Foodnance dish cost for a lemon tart: shortcrust pastry 90 g $0.44, lemon curd 110 g $0.99, whipped mascarpone 20 g $0.26. Total cost $1.69, selling price $10.00, profit $8.31, an 83.1% margin." />
+            </a>
+          </figure>
+        </div>
+
+        <div class="shot-row flip">
+          <div class="shot-text">
+            <div class="mark"><svg class="ic" style="width:.95em" aria-hidden="true" focusable="false"><use href="#i-book-open"/></svg><span class="kicker">Recipes</span></div>
+            <h3>Recipes in the units you cook in</h3>
+            <p>Grams, litres and cans in the same recipe. This 6-litre minestrone base costs
+               $27.15, or $4.53 a litre, priced line by line from your latest invoices.</p>
+          </div>
+          <figure class="shot">
+            <a href="/screens/foodnance-recipe-cost-minestrone-1116.webp" title="Open the full-size screen">
+              <img src="/screens/foodnance-recipe-cost-minestrone-600.webp"
+                   srcset="/screens/foodnance-recipe-cost-minestrone-600.webp 600w, /screens/foodnance-recipe-cost-minestrone-1116.webp 1116w"
+                   sizes="(max-width: 760px) 92vw, 500px" width="600" height="617" loading="lazy" decoding="async"
+                   alt="Foodnance recipe cost for a 6-litre minestrone base: eight ingredients in grams, litres and cans, from penne to zucchini. Total recipe cost $27.15, or $4.53 per litre." />
+            </a>
+          </figure>
+        </div>
+
+        <div class="shot-row wide">
+          <div class="shot-text">
+            <div class="mark"><svg class="ic" style="width:.95em" aria-hidden="true" focusable="false"><use href="#i-arrow-trend-up"/></svg><span class="kicker">Price movers</span></div>
+            <h3>See which prices went up</h3>
+            <p>Lemons went from $3.71 to $4.68 a kilo between two invoices from the same
+               supplier: up 26.3%. Price Movers puts the biggest changes at the top, and the
+               lemon tart above is costed with the new price.</p>
+          </div>
+          <figure class="shot">
+            <a href="/screens/foodnance-price-movers-lemons-1480.webp" title="Open the full-size screen">
+              <img src="/screens/foodnance-price-movers-lemons-600.webp"
+                   srcset="/screens/foodnance-price-movers-lemons-600.webp 600w, /screens/foodnance-price-movers-lemons-1480.webp 1480w"
+                   sizes="(max-width: 760px) 92vw, 1040px" width="600" height="309" loading="lazy" decoding="async"
+                   alt="Foodnance Price Movers: lemons rose from $3.71 to $4.68 per kilo, up 26.3%, between invoices of 22 and 29 September. Also listed: fresh basil up 16.7%, prawns up 10%, cremini mushrooms down 7.4%." />
+            </a>
+          </figure>
+        </div>
+
+        <div class="shot-row flip">
+          <div class="shot-text">
+            <div class="mark"><svg class="ic" style="width:.95em" aria-hidden="true" focusable="false"><use href="#i-chart-pie"/></svg><span class="kicker">P&amp;L</span></div>
+            <h3>Food cost and waste, every month</h3>
+            <p>September in the demo restaurant: food was 24% of sales, worked out from
+               purchases and stock counts. Waste your team records is split by reason, and stock
+               missing at the count gets its own line, so you can see where the money went.</p>
+          </div>
+          <figure class="shot">
+            <a href="/screens/foodnance-pnl-food-cost-waste-1066.webp" title="Open the full-size screen">
+              <img src="/screens/foodnance-pnl-food-cost-waste-600.webp"
+                   srcset="/screens/foodnance-pnl-food-cost-waste-600.webp 600w, /screens/foodnance-pnl-food-cost-waste-1066.webp 1066w"
+                   sizes="(max-width: 760px) 92vw, 500px" width="600" height="675" loading="lazy" decoding="async"
+                   alt="Foodnance profit and loss for September: net sales $93,361.80, food $22,250.82 (24% of sales), drinks $1,856.65, recorded waste $89.22 split by reason, $129.28 missing at the stock count, gross profit $69,254.33 (74%)." />
+            </a>
+          </figure>
         </div>
       </div>
     </div>
