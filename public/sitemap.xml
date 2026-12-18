@@ -62,6 +62,15 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://foodnance.com/bakery-food-costing</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://foodnance.com/screens/foodnance-dish-cost-lemon-tart-1140.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
     <loc>https://foodnance.com/refund-policy</loc>
     <lastmod>2026-10-04</lastmod>
     <changefreq>monthly</changefreq>
@@ -75,7 +84,7 @@
   </url>
   <url>
     <loc>https://foodnance.com/privacy</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
   </url>

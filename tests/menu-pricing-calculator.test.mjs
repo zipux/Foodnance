@@ -145,7 +145,7 @@ t.section('Wired into the site');
 t.check('listed in the sitemap', /<loc>https:\/\/foodnance\.com\/menu-pricing-calculator<\/loc>/.test(read('sitemap.xml')));
 t.check('the food cost calculator links to it (text and footer)', (read('food-cost-calculator.html').match(/href="\/menu-pricing-calculator"/g) || []).length >= 2);
 t.check('it links back to the food cost calculator', (page.match(/href="\/food-cost-calculator"/g) || []).length >= 2);
-for (const f of ['index.html', 'pricing.html', 'food-cost-calculator-excel.html', 'terms.html', 'privacy.html', 'refund-policy.html', 'about.html'])
+for (const f of ['index.html', 'pricing.html', 'food-cost-calculator-excel.html', 'terms.html', 'privacy.html', 'refund-policy.html', 'about.html', 'bakery-food-costing.html'])
   t.check(`${f} links to it in the footer`, read(f).slice(read(f).indexOf('<footer')).includes('href="/menu-pricing-calculator"'));
 t.check('robots.txt does not block it', !/Disallow: \/menu-pricing/.test(read('robots.txt')));
 t.check('the script tag carries a cache-busting ?v=', /menu-pricing-calculator\.js\?v=\d+-\d+/.test(page));

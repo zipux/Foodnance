@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Added 2026-12-18: food costing for bakeries. Only claims what the app does
+       (docs/notes/catalog-and-costing.md): recipes hold products only, items you
+       sell are built from recipes plus products, costs are worked out from the
+       invoices at read time. The croissant example uses made-up prices and is
+       labelled so; its sums are checked by hand, keep them right if you edit it.
+       The FAQ JSON-LD must match the visible FAQ word for word. -->
+
+  <title>Food Costing Software for Bakeries | Foodnance</title>
+  <meta name="description" content="Know what every croissant, slice and loaf costs. Foodnance reads your supplier invoices, prices each batch, and updates your costs when butter or flour goes up." />
+  <link rel="canonical" href="https://foodnance.com/bakery-food-costing" />
+  <meta name="theme-color" content="#0369a1" />
+
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+  <link rel="mask-icon" href="/favicon.svg?v=2" color="#0369a1" />
+  <link rel="icon" type="image/x-icon" sizes="48x48" href="/favicon.ico?v=2" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Foodnance" />
+  <meta property="og:locale" content="en_CA" />
+  <meta property="og:url" content="https://foodnance.com/bakery-food-costing" />
+  <meta property="og:title" content="Food Costing for Bakeries — Foodnance" />
+  <meta property="og:description" content="Know what every croissant, slice and loaf costs, and see it change when butter or flour goes up." />
+  <meta property="og:image" content="https://foodnance.com/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Foodnance logo: a gold chef's hat with a bar chart. Food meets profit." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://foodnance.com/og-image.png" />
+  <meta name="twitter:title" content="Food Costing for Bakeries — Foodnance" />
+  <meta name="twitter:description" content="Know what every croissant, slice and loaf costs, and see it change when butter or flour goes up." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,560;9..144,620&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://foodnance.com/bakery-food-costing#page",
+        "url": "https://foodnance.com/bakery-food-costing",
+        "name": "Food costing for bakeries",
+        "isPartOf": { "@id": "https://foodnance.com/#website" },
+        "about": { "@id": "https://foodnance.com/#org" },
+        "breadcrumb": { "@id": "https://foodnance.com/bakery-food-costing#breadcrumb" },
+        "primaryImageOfPage": "https://foodnance.com/screens/foodnance-dish-cost-lemon-tart-1140.webp"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://foodnance.com/bakery-food-costing#breadcrumb",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://foodnance.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Food costing for bakeries", "item": "https://foodnance.com/bakery-food-costing" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://foodnance.com/bakery-food-costing#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do I price my baked goods?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "<p>Start with what one piece costs to make. Then decide what share of the price the ingredients should be (your food cost percentage) and divide the cost by it: a cookie that costs $0.60 to make, at a 25% food cost, sells for $2.40. Check that the price also covers your time and rent, and compare it with bakeries near you. Foodnance keeps the cost of each piece up to date from your invoices, and our free <a href=\"https://foodnance.com/menu-pricing-calculator\">menu pricing calculator</a> does the sum for one item or a whole list.</p>"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can a recipe use another recipe?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "<p>Not inside a recipe: recipes are made from ingredients. You combine recipes in the item you sell, so a Boston cream doughnut can be doughnut dough, pastry cream and chocolate glaze, three recipes in one item.</p>"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "I buy butter by the case. Can my recipes use it by the gram?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "<p>Yes. Tell Foodnance once how many blocks come in a case and what one block weighs. From then on your recipes can use butter by the gram, priced from the case price on each invoice.</p>"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "We also serve lunch. Does that work too?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "<p>Yes. A bakery café costs its sandwiches, soups and drinks the same way as its pastries, in the same account.</p>"
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    /* Standalone like about.html: no shared stylesheet, tokens copied from it. */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --primary:    #0369a1;
+      --primary-d:  #075985;
+      --nav-bg:     #0f172a;
+      --nav-bg-d:   #1e293b;
+      --bg:         #faf9f6;
+      --bg-alt:     #f3f1ec;
+      --border:     #e4e0d8;
+      --text:       #171512;
+      --text-muted: #6b6659;
+      --up:         #b45309;
+      --radius:     12px;
+      --radius-sm:  6px;
+      --shadow:     0 2px 16px rgba(0,0,0,.06);
+      --maxw:       1080px;
+      --maxw-prose: 760px;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+      color: var(--text); background: var(--bg);
+      font-size: 16px; line-height: 1.65; -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 1.25rem; }
+    .prose { max-width: var(--maxw-prose); margin: 0 auto; padding: 0 1.25rem; }
+    .ic { height: 1em; fill: currentColor; vertical-align: -.125em; flex: none; }
+    .kicker { font-family: 'IBM Plex Mono', monospace; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+    .num { font-variant-numeric: tabular-nums; }
+
+    /* ===== NAV (same as about.html) ===== */
+    header.nav {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(250,249,246,.88); backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: var(--maxw); margin: 0 auto; padding: .85rem 1.25rem;
+      display: flex; align-items: center; gap: 1rem;
+    }
+    .brand {
+      display: flex; align-items: center; gap: .55rem;
+      font-weight: 700; font-size: 1.15rem; letter-spacing: -.01em;
+      color: var(--text); text-decoration: none;
+    }
+    .brand .ic { color: var(--primary); }
+    .brand-logo { display: block; height: 52px; width: auto; }
+    @media (max-width: 430px) { .brand-logo { height: 38px; } }
+    .nav-spacer { flex: 1; }
+    .nav-link {
+      color: var(--text-muted); text-decoration: none; font-size: .92rem;
+      font-weight: 500; padding: .4rem .6rem; border-radius: 6px;
+      white-space: nowrap;
+    }
+    .nav-link:hover { color: var(--text); background: var(--bg-alt); }
+    .nav-toggle { display: none; }
+    .nav-menu { display: none; }
+
+    /* ===== BUTTONS ===== */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+      font-family: inherit; font-size: .93rem; font-weight: 600;
+      padding: .7rem 1.2rem; border-radius: var(--radius-sm);
+      text-decoration: none; border: 1px solid transparent; cursor: pointer;
+      transition: background .15s ease; white-space: nowrap;
+    }
+    .btn-lg { font-size: 1rem; padding: .85rem 1.5rem; }
+    .btn-primary { background: var(--nav-bg); color: #fff; }
+    .btn-primary:hover { background: var(--nav-bg-d); }
+    .btn-ghost { background: #fff; color: var(--text); border-color: var(--border); }
+    .btn-ghost:hover { background: var(--bg-alt); }
+    .btn:focus-visible, .nav-link:focus-visible, .brand:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+
+    /* ===== HERO ===== */
+    /* Text left, example box right, like the home page hero; stacked on phones. */
+    .hero { padding-top: 4rem; padding-bottom: 3rem; } /* top and bottom only: .wrap gives the sides */
+    .hero-row { display: flex; gap: 3.25rem; align-items: center; flex-wrap: wrap; }
+    .hero-main { flex: 1 1 460px; max-width: 560px; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: .5rem;
+      color: var(--primary); margin-bottom: 1.2rem;
+    }
+    .eyebrow .rule { width: 22px; height: 1px; background: var(--primary); display: inline-block; }
+    .eyebrow .kicker { font-size: .72rem; }
+    h1 {
+      font-family: 'Fraunces', Georgia, serif; font-weight: 600;
+      font-size: clamp(1.9rem, 4.6vw, 2.9rem); line-height: 1.12; letter-spacing: -.01em;
+      max-width: 20ch; margin: 0 0 1rem;
+    }
+    .sub { font-size: clamp(.98rem, 2.2vw, 1.08rem); color: var(--text-muted); max-width: 52ch; }
+    .hero .actions { display: flex; gap: .7rem; flex-wrap: wrap; margin-top: 1.8rem; }
+    .hero .small { font-size: .86rem; color: var(--text-muted); margin-top: .9rem; }
+
+    /* The example box beside the headline: a summary of the worked example
+       below, styled like the page, not like an app screen. */
+    .hero-preview { flex: 1 1 340px; max-width: 420px; }
+    .hp-head { color: var(--text-muted); margin-bottom: .7rem; }
+    .hp-head .kicker { font-size: .68rem; }
+    .hp-card {
+      background: #fff; border: 1px solid var(--border); border-left: 4px solid var(--up);
+      border-radius: var(--radius); box-shadow: var(--shadow); padding: 1.15rem 1.3rem 1.2rem;
+    }
+    .hp-title { font-weight: 600; margin-bottom: .55rem; }
+    .hp-row {
+      display: flex; justify-content: space-between; align-items: baseline; gap: 1rem;
+      padding: .55rem 0; border-top: 1px solid var(--border); font-size: .93rem;
+    }
+    .hp-row .val { white-space: nowrap; font-weight: 600; }
+    .hp-row .to { color: var(--up); }
+    .hp-total { border-top: 1px solid var(--border); padding-top: .75rem; }
+    .hp-total .label { display: block; font-size: .85rem; color: var(--text-muted); }
+    .hp-total .big { font-size: 1.45rem; font-weight: 600; letter-spacing: -.01em; color: var(--up); line-height: 1.25; }
+    .hp-note { font-size: .84rem; color: var(--text-muted); margin-top: .7rem; }
+
+    /* ===== SECTIONS ===== */
+    section { padding: 3.6rem 0; }
+    .section-alt { background: var(--bg-alt); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .section-head { text-align: center; max-width: 640px; margin: 0 auto 2.2rem; }
+    h2 {
+      font-family: 'Fraunces', Georgia, serif; font-weight: 600;
+      font-size: clamp(1.4rem, 3.2vw, 1.95rem); line-height: 1.18; letter-spacing: -.01em;
+      margin-bottom: .6rem;
+    }
+    .section-head p { color: var(--text-muted); }
+    .lead p { margin-bottom: .9rem; }
+    .lead p:last-child { margin-bottom: 0; }
+    .lead strong { font-weight: 600; }
+
+    /* ===== BATCH TO PIECE ===== */
+    .pieces {
+      background: #fff; border: 1px solid var(--border); border-radius: var(--radius);
+      box-shadow: var(--shadow); overflow: hidden;
+    }
+    .piece { display: grid; grid-template-columns: 12rem minmax(0, 1fr); gap: 1rem; padding: .9rem 1.5rem; align-items: baseline; }
+    .piece + .piece { border-top: 1px solid var(--border); }
+    .piece .what { font-weight: 600; }
+    .piece .from { color: var(--text-muted); }
+    .after { color: var(--text-muted); font-size: .95rem; text-align: center; max-width: 60ch; margin: 1.4rem auto 0; }
+    .after a { color: var(--primary); font-weight: 600; text-decoration: none; }
+    .after a:hover { text-decoration: underline; }
+
+    /* ===== WORKED EXAMPLE ===== */
+    .example {
+      background: #fff; border: 1px solid var(--border); border-radius: var(--radius);
+      box-shadow: var(--shadow); overflow: hidden;
+    }
+    .example-head { padding: 1.2rem 1.5rem .9rem; border-bottom: 1px solid var(--border); }
+    .example-head h3 { font-size: 1.08rem; font-weight: 600; }
+    .example-head p { font-size: .86rem; color: var(--text-muted); }
+    .table-scroll { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: .93rem; }
+    th, td { padding: .6rem 1.5rem; text-align: left; border-bottom: 1px solid var(--border); white-space: nowrap; }
+    th { font-size: .72rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--text-muted); background: #fcfbf8; }
+    td.r, th.r { text-align: right; }
+    tr.butter td { background: #fffbeb; }
+    tfoot td { font-weight: 600; border-bottom: none; }
+    .per {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+      border-top: 1px solid var(--border);
+    }
+    .per > div { padding: 1rem 1.5rem; }
+    .per > div + div { border-left: 1px solid var(--border); }
+    .per .label { font-size: .8rem; color: var(--text-muted); }
+    .per .big { font-size: 1.5rem; font-weight: 600; letter-spacing: -.01em; }
+
+    .change {
+      margin-top: 1.4rem; background: #fff; border: 1px solid var(--border);
+      border-left: 4px solid var(--up); border-radius: var(--radius);
+      padding: 1.3rem 1.5rem; box-shadow: var(--shadow);
+    }
+    .change h3 { font-size: 1.08rem; font-weight: 600; margin-bottom: .5rem; }
+    .change p { font-size: .95rem; }
+    .change p + p { margin-top: .6rem; }
+    .change .muted { color: var(--text-muted); font-size: .9rem; }
+
+    /* The item you sell, before and after the butter rise */
+    .item { margin: 1.1rem 0 1rem; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+    .item-name { padding: .8rem 1rem .7rem; font-weight: 600; border-bottom: 1px solid var(--border); }
+    .item-name span { font-weight: 400; color: var(--text-muted); }
+    .item table { font-size: .93rem; }
+    .item th, .item td { padding: .55rem 1rem; }
+    .item th { background: transparent; }
+    .item td:first-child { white-space: normal; }
+    .item td .note { display: block; font-size: .8rem; color: var(--text-muted); }
+    .item td.up { color: var(--up); font-weight: 600; }
+    .item tr.total td { font-weight: 600; border-top: 2px solid var(--border); }
+    .item tr:last-child td { border-bottom: none; }
+    .result {
+      display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+      gap: .2rem 1rem; padding: .2rem 0 .9rem;
+    }
+    .result .label { font-size: .9rem; color: var(--text-muted); }
+    .result .big { font-size: 1.35rem; font-weight: 600; letter-spacing: -.01em; color: var(--up); }
+
+    /* ===== SCREEN ===== */
+    .shot-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 2.75rem; align-items: center; }
+    .shot-text .mark { display: flex; align-items: center; gap: .5rem; color: var(--primary); margin-bottom: .7rem; }
+    .shot-text .mark .kicker { font-size: .68rem; }
+    .shot-text h2 { margin-bottom: .7rem; }
+    .shot-text p { font-size: .96rem; color: var(--text-muted); max-width: 44ch; }
+    .shot-text p + p { margin-top: .7rem; }
+    .shot { margin: 0; width: 100%; max-width: 520px; justify-self: center; }
+    .shot a { display: block; cursor: zoom-in; }
+    .shot img { display: block; width: 100%; height: auto; background: #fff; border: 1px solid var(--border); border-radius: 8px; box-shadow: var(--shadow); }
+    .shot figcaption { font-size: .82rem; color: var(--text-muted); margin-top: .6rem; text-align: center; }
+
+    /* ===== PRO LIST ===== */
+    .ticks { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem 1.6rem; }
+    .ticks li { display: flex; gap: .65rem; align-items: flex-start; font-size: .95rem; }
+    .ticks .ic { color: var(--primary); margin-top: .3em; }
+    .ticks strong { font-weight: 600; }
+    .ticks span span { color: var(--text-muted); }
+    .pro-note { text-align: center; color: var(--text-muted); font-size: .9rem; margin-top: 1.6rem; }
+    .pro-note a { color: var(--primary); font-weight: 600; text-decoration: none; }
+    .pro-note a:hover { text-decoration: underline; }
+
+    /* ===== FAQ (same as index.html) ===== */
+    .faq { max-width: 760px; margin: 0 auto; display: grid; gap: .65rem; }
+    .faq-item { background: #fff; border: 1px solid var(--border); border-radius: 8px; }
+    .faq-item summary {
+      cursor: pointer; list-style: none; padding: 1rem 1.2rem; font-weight: 600; font-size: .96rem;
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+    }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary::after {
+      content: "+"; font-size: 1.25rem; font-weight: 500; line-height: 1;
+      color: var(--primary); flex-shrink: 0;
+    }
+    .faq-item[open] summary::after { content: "\2212"; }
+    .faq-item summary:hover { color: var(--primary-d); }
+    .faq-item summary:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; border-radius: 8px; }
+    .faq-answer { padding: 0 1.2rem 1.1rem; color: var(--text-muted); font-size: .93rem; }
+    .faq-answer a { color: var(--primary); font-weight: 600; text-decoration: none; }
+    .faq-answer a:hover { text-decoration: underline; }
+
+    /* ===== FINAL CTA ===== */
+    .final {
+      background: #fff; border: 1px solid var(--border); border-radius: var(--radius);
+      box-shadow: var(--shadow); padding: 2rem 1.8rem; margin: 0 auto 4rem; text-align: center;
+    }
+    .final h2 { font-size: clamp(1.3rem, 3vw, 1.7rem); line-height: 1.2; margin-bottom: .6rem; }
+    .final p { color: var(--text-muted); max-width: 50ch; margin: 0 auto 1.3rem; }
+    .final .actions { display: flex; gap: .7rem; justify-content: center; flex-wrap: wrap; }
+    .final .note { font-size: .88rem; margin: 1.1rem auto 0; }
+
+    /* ===== FOOTER ===== */
+    footer { border-top: 1px solid var(--border); padding: 2rem 0; font-size: .86rem; color: var(--text-muted); }
+    .foot-inner { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+    footer a { color: var(--text-muted); text-decoration: none; }
+    footer a:hover { color: var(--text); text-decoration: underline; }
+
+    @media (max-width: 760px) {
+      .hero-row { flex-direction: column; align-items: stretch; gap: 1.6rem; }
+      .hero-preview { max-width: none; }
+      .ticks { grid-template-columns: minmax(0, 1fr); }
+      .shot-row { grid-template-columns: minmax(0, 1fr); gap: 1.4rem; }
+      .shot-text p { max-width: none; }
+    }
+    @media (max-width: 640px) {
+      .hero { padding-top: 2.2rem; padding-bottom: 2.2rem; }
+      .hero .btn-lg { padding: .8rem 1.05rem; font-size: .95rem; } /* both buttons on one line from 360 px */
+      section { padding: 2.6rem 0; }
+      .change { padding: 1.2rem 1.2rem; }
+      .piece { grid-template-columns: minmax(0, 1fr); gap: .15rem; padding: .85rem 1.2rem; }
+      .example-head { padding: 1rem 1.2rem .8rem; }
+      table { font-size: .86rem; }
+      th, td { padding: .55rem .45rem; }
+      th:first-child, td:first-child { padding-left: 1rem; }
+      th:last-child, td:last-child { padding-right: 1rem; }
+      .per > div { padding: .9rem 1.2rem; }
+      .per .big { font-size: 1.25rem; }
+      .item th, .item td { padding: .5rem .7rem; }
+      .item-name { padding: .75rem .7rem .65rem; }
+      .result .big { font-size: 1.2rem; }
+      .final { padding: 1.6rem 1.3rem; margin-bottom: 3rem; }
+      .nav-inner { padding: .7rem 1rem; gap: .4rem; }
+      .brand { font-size: 1.05rem; }
+      .nav-anchor { display: none; }
+      .nav-inner .btn { padding: .5rem .85rem; font-size: .88rem; }
+
+      .nav-toggle {
+        display: inline-flex; align-items: center; justify-content: center;
+        width: 2.2rem; height: 2.2rem; margin-right: -.3rem;
+        background: none; border: none; border-radius: 6px;
+        color: var(--text); cursor: pointer; flex: none;
+      }
+      .nav-toggle:hover { background: var(--bg-alt); }
+      .nav-toggle .ic { width: 1.1rem; height: 1.1rem; }
+      .nav-toggle .ic-close { display: none; }
+      .nav-toggle[aria-expanded="true"] .ic-open { display: none; }
+      .nav-toggle[aria-expanded="true"] .ic-close { display: block; }
+
+      .nav-menu.open {
+        display: flex; flex-direction: column; gap: .1rem;
+        position: absolute; top: 100%; left: 0; right: 0;
+        background: #faf9f6; border-bottom: 1px solid var(--border);
+        padding: .5rem 1rem 1rem;
+        box-shadow: 0 16px 28px rgba(15,23,42,.1);
+      }
+      .nav-menu .nav-link { padding: .75rem .5rem; font-size: .98rem; }
+    }
+    @media (max-width: 359px) {
+      .nav-login { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Icons: Font Awesome Free 6.4.0 by @fontawesome, https://fontawesome.com/license/free
+       (icons CC BY 4.0). Inlined so the page loads no icon font. -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="i-check" viewBox="0 0 448 512"><path d="M438.6 105.4c12.5 12.5 12.5 32.8 0 45.3l-256 256c-12.5 12.5-32.8 12.5-45.3 0l-128-128c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0L160 338.7 393.4 105.4c12.5-12.5 32.8-12.5 45.3 0z"/></symbol>
+    <symbol id="i-bars" viewBox="0 0 448 512"><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></symbol>
+    <symbol id="i-xmark" viewBox="0 0 384 512"><path d="M342.6 150.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L192 210.7 86.6 105.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L146.7 256 41.4 361.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L192 301.3 297.4 406.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L237.3 256 342.6 150.6z"/></symbol>
+    <symbol id="i-envelope" viewBox="0 0 512 512"><path d="M48 64C21.5 64 0 85.5 0 112c0 15.1 7.1 29.3 19.2 38.4L236.8 313.6c11.4 8.5 27 8.5 38.4 0L492.8 150.4c12.1-9.1 19.2-23.3 19.2-38.4c0-26.5-21.5-48-48-48H48zM0 176V384c0 35.3 28.7 64 64 64H448c35.3 0 64-28.7 64-64V176L294.4 339.2c-22.8 17.1-54 17.1-76.8 0L0 176z"/></symbol>
+    <symbol id="i-bread-slice" viewBox="0 0 512 512"><path d="M256 32C192 32 0 64 0 192c0 35.3 28.7 64 64 64V432c0 26.5 21.5 48 48 48H400c26.5 0 48-21.5 48-48V256c35.3 0 64-28.7 64-64C512 64 320 32 256 32z"/></symbol>
+  </svg>
+
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="/"><picture><source media="(max-width: 430px)" srcset="/logo/foodnance-icon.svg"><img class="brand-logo" src="/logo/foodnance-logo-horizontal-tagline.svg" width="219" height="52" alt="Foodnance, food meets profit"></picture></a>
+      <div class="nav-spacer"></div>
+      <a class="nav-link nav-anchor" href="/#features">Features</a>
+      <a class="nav-link nav-anchor" href="/food-cost-calculator">Food cost calculator</a>
+      <a class="nav-link nav-anchor" href="/pricing">Pricing</a>
+      <a class="nav-link nav-anchor" href="/#faq">FAQ</a>
+      <a class="nav-link nav-login" href="/login">Log in</a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navMenu" aria-label="Open menu">
+        <svg class="ic ic-open" aria-hidden="true" focusable="false"><use href="#i-bars"/></svg>
+        <svg class="ic ic-close" aria-hidden="true" focusable="false"><use href="#i-xmark"/></svg>
+      </button>
+      <a class="btn btn-primary js-request-access" href="mailto:hello@foodnance.com?subject=Foodnance%20—%20request%20access&body=Hi%20Simone%2C%0A%0AI%27d%20like%20early%20access%20to%20Foodnance.%0A%0ABusiness%20name%3A%20%0AType%20(restaurant%20%2F%20bakery%20%2F%20commissary)%3A%20%0ARough%20number%20of%20invoices%20per%20week%3A%20%0ATill%20%2F%20POS%20you%20use%3A%20%0A%0AThanks!">Request access</a>
+    </div>
+    <nav class="nav-menu" id="navMenu" aria-label="Mobile">
+      <a class="nav-link" href="/#features">Features</a>
+      <a class="nav-link" href="/food-cost-calculator">Food cost calculator</a>
+      <a class="nav-link" href="/pricing">Pricing</a>
+      <a class="nav-link" href="/#faq">FAQ</a>
+      <a class="nav-link" href="/login">Log in</a>
+    </nav>
+  </header>
+
+  <script>
+    (function () {
+      var toggle = document.getElementById('navToggle');
+      var menu = document.getElementById('navMenu');
+      if (!toggle || !menu) return;
+      function close() { menu.classList.remove('open'); toggle.setAttribute('aria-expanded', 'false'); }
+      function open() { menu.classList.add('open'); toggle.setAttribute('aria-expanded', 'true'); }
+      toggle.addEventListener('click', function () {
+        if (menu.classList.contains('open')) close(); else open();
+      });
+      menu.addEventListener('click', function (e) { if (e.target.tagName === 'A') close(); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+      document.addEventListener('click', function (e) {
+        if (!menu.classList.contains('open')) return;
+        if (!menu.contains(e.target) && !toggle.contains(e.target)) close();
+      });
+      window.addEventListener('resize', function () { if (window.innerWidth > 640) close(); });
+    })();
+  </script>
+
+  <main>
+  <!-- ══ HERO ══ -->
+  <div class="hero wrap">
+    <div class="hero-row">
+    <div class="hero-main">
+    <div class="eyebrow"><span class="rule"></span><span class="kicker">Food costing for bakeries</span></div>
+    <h1>Know what every croissant, slice and loaf really costs</h1>
+    <p class="sub">Foodnance reads your supplier invoices, prices each batch recipe from them, and works out the cost of every item you sell. When butter or flour goes up, your costs change with it, and you don&rsquo;t touch a spreadsheet.</p>
+    <div class="actions">
+      <a class="btn btn-primary btn-lg js-request-access" href="mailto:hello@foodnance.com?subject=Foodnance%20—%20request%20access&body=Hi%20Simone%2C%0A%0AI%27d%20like%20early%20access%20to%20Foodnance.%0A%0ABusiness%20name%3A%20%0AType%20(restaurant%20%2F%20bakery%20%2F%20commissary)%3A%20%0ARough%20number%20of%20invoices%20per%20week%3A%20%0ATill%20%2F%20POS%20you%20use%3A%20%0A%0AThanks!">Request access</a>
+      <a class="btn btn-ghost btn-lg" href="#example">See an example</a>
+    </div>
+    <p class="small">For independent bakeries and bakery caf&eacute;s in Canada &middot; from $79 CAD a month &middot; 14-day free trial</p>
+    </div>
+
+    <!-- The worked example (#example) in short: same made-up numbers, keep them in step. -->
+    <div class="hero-preview">
+      <div class="hp-head"><span class="kicker">An example, with made-up prices</span></div>
+      <div class="hp-card">
+        <div class="hp-title">Butter goes from $9.00 to $10.50 a kilo</div>
+        <div class="hp-row"><span>Each chocolate croissant costs</span><span class="val num">$0.43 &rarr; <span class="to">$0.46</span></span></div>
+        <div class="hp-total">
+          <span class="label">At 200 a day, that is</span>
+          <span class="big num">$180 less profit a month</span>
+        </div>
+      </div>
+      <p class="hp-note">Foodnance updates the cost of everything you sell when an invoice brings a new price.</p>
+    </div>
+    </div>
+  </div>
+
+
+  <!-- ══ BATCH TO PIECE ══
+       Only the bakery-specific part. How invoices are read and prices tracked
+       is on the home page (#how); link to it, don't repeat it. -->
+  <section>
+    <div class="prose">
+      <div class="section-head">
+        <h2>Cost by the batch, sell by the piece</h2>
+        <p>Write each batch recipe once, with what it makes: 12 kg of croissant dough, 9 kg of sourdough, a cheesecake cut into 12 slices. Then build what you sell from your batches.</p>
+      </div>
+      <div class="pieces">
+        <div class="piece"><span class="what">Chocolate croissant</span><span class="from">80 g of croissant dough + 2 chocolate batons</span></div>
+        <div class="piece"><span class="what">Sourdough loaf</span><span class="from">900 g of sourdough + a paper bag</span></div>
+        <div class="piece"><span class="what">Slice of cheesecake</span><span class="from">1 of the 12 slices your cheesecake makes</span></div>
+      </div>
+      <p class="after">Give each item its price to see the profit and margin, or work a price out with our free <a href="/menu-pricing-calculator">menu pricing calculator</a>. Reading invoices and tracking prices work the same as for any kitchen: <a href="/#how">see how Foodnance works</a>.</p>
+    </div>
+  </section>
+
+  <!-- ══ REAL SCREEN ══ -->
+  <section class="section-alt">
+    <div class="wrap">
+      <div class="shot-row">
+        <div class="shot-text">
+          <div class="mark"><svg class="ic" style="width:1em" aria-hidden="true" focusable="false"><use href="#i-bread-slice"/></svg><span class="kicker">A real screen</span></div>
+          <h2>One item, built from three recipes</h2>
+          <p>This lemon tart is shortcrust pastry, lemon curd and whipped mascarpone: three batch recipes in one item. Foodnance adds them up to $1.69, so $8.31 profit at a $10 price.</p>
+        </div>
+        <figure class="shot">
+          <a href="/screens/foodnance-dish-cost-lemon-tart-1140.webp" title="Open the full-size screen">
+            <img src="/screens/foodnance-dish-cost-lemon-tart-600.webp"
+                 srcset="/screens/foodnance-dish-cost-lemon-tart-600.webp 600w, /screens/foodnance-dish-cost-lemon-tart-1140.webp 1140w"
+                 sizes="(max-width: 760px) 92vw, 520px" width="600" height="563" loading="lazy" decoding="async"
+                 alt="Foodnance cost for a lemon tart: shortcrust pastry 90 g $0.44, lemon curd 110 g $0.99, whipped mascarpone 20 g $0.26. Total cost $1.69, selling price $10.00, profit $8.31, an 83.1% margin." />
+          </a>
+          <figcaption>From our demo account, so the numbers are made up. Every cost on it is worked out by Foodnance.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ WORKED EXAMPLE ══
+       Example prices, made up. Batch: 6.25 + 27.00 + 4.50 + 0.88 + 1.60 + 0.10 = 40.33.
+       40.33 / 12 kg = 3.3608 per kg; 80 g = 0.2689 -> $0.27.
+       Butter 9.00 -> 10.50: +3 kg x 1.50 = +4.50 a batch -> 44.83; 3.7358 per kg; 80 g = 0.2989 -> $0.30.
+       Difference: 4.50 / 12 x 0.08 = exactly $0.03 a croissant; 200 a day x 30 days = 6,000 -> $180.
+       Dough per kilo after: 44.83 / 12 = 3.7358 -> $3.74.
+       Chocolate croissant = 80 g dough + 2 batons. Batons $24.00 / 300 = $0.08 each, 2 = $0.16.
+       Cost before 0.2689 + 0.16 = 0.4289 -> $0.43; after 0.2989 + 0.16 = 0.4589 -> $0.46.
+       Sold at $4.00: profit 3.5711 -> $3.57 and 3.5411 -> $3.54;
+       margin 3.5711 / 4 = 89.28% -> 89.3%, 3.5411 / 4 = 88.53% -> 88.5%. -->
+  <section id="example">
+    <div class="prose">
+      <div class="section-head">
+        <h2>Example: what a butter rise does to a chocolate croissant</h2>
+        <p>The same sum Foodnance does for you, worked by hand. The prices are made up for this example.</p>
+      </div>
+
+      <div class="example">
+        <div class="example-head">
+          <h3>Croissant dough, one batch</h3>
+          <p>Makes 12 kg of dough. Water is left out because it costs nothing.</p>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr><th>Ingredient</th><th class="r">Used</th><th class="r">Price</th><th class="r">Cost</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Bread flour</td><td class="r num">5 kg</td><td class="r num">$1.25/kg</td><td class="r num">$6.25</td></tr>
+              <tr class="butter"><td>Butter</td><td class="r num">3 kg</td><td class="r num">$9.00/kg</td><td class="r num">$27.00</td></tr>
+              <tr><td>Whole milk</td><td class="r num">2.5 L</td><td class="r num">$1.80/L</td><td class="r num">$4.50</td></tr>
+              <tr><td>Sugar</td><td class="r num">550 g</td><td class="r num">$1.60/kg</td><td class="r num">$0.88</td></tr>
+              <tr><td>Fresh yeast</td><td class="r num">200 g</td><td class="r num">$8.00/kg</td><td class="r num">$1.60</td></tr>
+              <tr><td>Salt</td><td class="r num">100 g</td><td class="r num">$1.00/kg</td><td class="r num">$0.10</td></tr>
+            </tbody>
+            <tfoot>
+              <tr><td>Batch cost</td><td></td><td></td><td class="r num">$40.33</td></tr>
+            </tfoot>
+          </table>
+        </div>
+        <div class="per">
+          <div><span class="label">Dough, per kilo</span><div class="big num">$3.36</div></div>
+          <div><span class="label">One croissant, 80 g of dough</span><div class="big num">$0.27</div></div>
+        </div>
+      </div>
+
+      <div class="change">
+        <h3>Then the next invoice has butter at $10.50 a kilo</h3>
+        <p>That is $1.50 more a kilo. The batch goes from $40.33 to $44.83, the dough from $3.36 to $3.74 a kilo, and every chocolate croissant you sell costs more:</p>
+        <div class="item">
+          <div class="item-name">Chocolate croissant <span>(pain au chocolat), sold at $4.00</span></div>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr><th></th><th class="r">Before</th><th class="r">After</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Croissant dough, 80 g</td><td class="r num">$0.27</td><td class="r num up">$0.30</td></tr>
+                <tr><td>2 chocolate batons<span class="note">$24 for a box of 300</span></td><td class="r num">$0.16</td><td class="r num">$0.16</td></tr>
+                <tr class="total"><td>Cost</td><td class="r num">$0.43</td><td class="r num up">$0.46</td></tr>
+                <tr><td>Profit</td><td class="r num">$3.57</td><td class="r num up">$3.54</td></tr>
+                <tr><td>Margin</td><td class="r num">89.3%</td><td class="r num up">88.5%</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="result">
+          <span class="label">At 200 chocolate croissants a day</span>
+          <span class="big num">$180 less profit a month</span>
+        </div>
+        <p class="muted">The margin hardly moves, so it is easy to miss. But that is $180 a month from one item, before everything else you make with butter.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ PRO ══ -->
+  <section class="section-alt">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Essentials or Pro?</h2>
+        <p>Essentials ($79 CAD a month) does everything above. Pro ($159 CAD a month) adds what is on your shelves, for bakeries that want to see where the flour and butter went.</p>
+      </div>
+      <ul class="ticks">
+        <li><svg class="ic" style="width:.875em" aria-hidden="true" focusable="false"><use href="#i-check"/></svg> <span><strong>Record each batch you bake.</strong> <span>The ingredients come off your stock, and the batch is ready to use.</span></span></li>
+        <li><svg class="ic" style="width:.875em" aria-hidden="true" focusable="false"><use href="#i-check"/></svg> <span><strong>Record waste with a reason.</strong> <span>Waste shows in the monthly P&amp;L, split by reason: spills, staff meals, samples and more.</span></span></li>
+        <li><svg class="ic" style="width:.875em" aria-hidden="true" focusable="false"><use href="#i-check"/></svg> <span><strong>Stock counts that show what a gap cost.</strong> <span>Count the shelves and see the difference between what you should have and what you have, in dollars.</span></span></li>
+        <li><svg class="ic" style="width:.875em" aria-hidden="true" focusable="false"><use href="#i-check"/></svg> <span><strong>Sales from your till.</strong> <span>Upload your sales as a file, and stock comes off as you sell.</span></span></li>
+      </ul>
+      <p class="pro-note">With stock tracked, a new price takes over once the butter you bought at the old price is used up, so each cost follows what is really on your shelf.</p>
+      <p class="pro-note">Prices are per location, plus tax. <a href="/pricing">Compare the plans</a></p>
+    </div>
+  </section>
+
+  <!-- ══ FAQ ══
+       Keep these questions and answers word-for-word identical to the FAQPage
+       block in the JSON-LD at the top of this file. -->
+  <section id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Bakery questions</h2>
+      </div>
+      <div class="faq">
+        <details class="faq-item">
+          <summary>How do I price my baked goods?</summary>
+          <div class="faq-answer">
+            <p>Start with what one piece costs to make. Then decide what share of the price the ingredients should be (your food cost percentage) and divide the cost by it: a cookie that costs $0.60 to make, at a 25% food cost, sells for $2.40. Check that the price also covers your time and rent, and compare it with bakeries near you. Foodnance keeps the cost of each piece up to date from your invoices, and our free <a href="/menu-pricing-calculator">menu pricing calculator</a> does the sum for one item or a whole list.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>Can a recipe use another recipe?</summary>
+          <div class="faq-answer">
+            <p>Not inside a recipe: recipes are made from ingredients. You combine recipes in the item you sell, so a Boston cream doughnut can be doughnut dough, pastry cream and chocolate glaze, three recipes in one item.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>I buy butter by the case. Can my recipes use it by the gram?</summary>
+          <div class="faq-answer">
+            <p>Yes. Tell Foodnance once how many blocks come in a case and what one block weighs. From then on your recipes can use butter by the gram, priced from the case price on each invoice.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>We also serve lunch. Does that work too?</summary>
+          <div class="faq-answer">
+            <p>Yes. A bakery café costs its sandwiches, soups and drinks the same way as its pastries, in the same account.</p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ FINAL CTA ══ -->
+  <div class="prose">
+    <div class="final">
+      <h2>See your own items costed</h2>
+      <p>Try it with your own invoices and recipes. Questions first? Email me and I&rsquo;ll answer within 24 hours, or I can show you a 20-minute demo.</p>
+      <div class="actions">
+        <a class="btn btn-primary btn-lg js-request-access" href="mailto:hello@foodnance.com?subject=Foodnance%20—%20request%20access&body=Hi%20Simone%2C%0A%0AI%27d%20like%20early%20access%20to%20Foodnance.%0A%0ABusiness%20name%3A%20%0AType%20(restaurant%20%2F%20bakery%20%2F%20commissary)%3A%20%0ARough%20number%20of%20invoices%20per%20week%3A%20%0ATill%20%2F%20POS%20you%20use%3A%20%0A%0AThanks!">Request access</a>
+        <a class="btn btn-ghost btn-lg" href="mailto:hello@foodnance.com?subject=Question%20about%20Foodnance%20for%20a%20bakery"><svg class="ic" style="width:1em" aria-hidden="true" focusable="false"><use href="#i-envelope"/></svg> Email me</a>
+      </div>
+      <p class="note">hello@foodnance.com</p>
+    </div>
+  </div>
+  </main>
+
+  <footer>
+    <div class="wrap foot-inner">
+      <a class="brand" href="/" style="font-size:1rem"><img class="brand-logo" src="/logo/foodnance-logo.svg" width="230" height="134" alt="Foodnance, food meets profit" style="width:230px;height:auto"></a>
+      <div class="nav-spacer"></div>
+      <span>&copy; 2026 Foodnance</span>
+      <a href="/">Home</a>
+      <a href="/pricing">Pricing</a>
+      <a href="/food-cost-calculator">Food cost calculator</a>
+      <a href="/menu-pricing-calculator">Menu pricing calculator</a>
+      <a href="/food-cost-calculator-excel">Excel template</a>
+      <a href="/about">About</a>
+      <a href="/login">Log in</a>
+      <a href="/refund-policy">Refund policy</a>
+      <a href="/terms">Terms</a>
+      <a href="/privacy">Privacy</a>
+      <a href="mailto:hello@foodnance.com">Contact</a>
+    </div>
+  </footer>
+
+  <script src="/static/env-banner.js?v=20260807-2"></script>
+  <script src="/static/analytics.js?v=20261008-1"></script>
+  <script src="/static/request-access.js?v=20261012-1"></script>
+</body>
+</html>
