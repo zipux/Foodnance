@@ -365,27 +365,12 @@
       .shot-row { grid-template-columns: minmax(0, 1fr); gap: 1.4rem; }
       .shot-text p { max-width: none; }
     }
-    @media (max-width: 640px) {
-      .hero { padding-top: 2.2rem; padding-bottom: 2.2rem; }
-      .hero .btn-lg { padding: .8rem 1.05rem; font-size: .95rem; } /* both buttons on one line from 360 px */
-      section { padding: 2.6rem 0; }
-      .change { padding: 1.2rem 1.2rem; }
-      .piece { grid-template-columns: minmax(0, 1fr); gap: .15rem; padding: .85rem 1.2rem; }
-      .example-head { padding: 1rem 1.2rem .8rem; }
-      table { font-size: .86rem; }
-      th, td { padding: .55rem .45rem; }
-      th:first-child, td:first-child { padding-left: 1rem; }
-      th:last-child, td:last-child { padding-right: 1rem; }
-      .per > div { padding: .9rem 1.2rem; }
-      .per .big { font-size: 1.25rem; }
-      .item th, .item td { padding: .5rem .7rem; }
-      .item-name { padding: .75rem .7rem .65rem; }
-      .result .big { font-size: 1.2rem; }
-      .final { padding: 1.6rem 1.3rem; margin-bottom: 3rem; }
-      .nav-inner { padding: .7rem 1rem; gap: .4rem; }
-      .brand { font-size: 1.05rem; }
+    /* Tablets and small laptops: below about 1,030px the menu links, Log in and
+       the button no longer fit beside the logo (measured 2026-12-18: the Request
+       access button was pushed off the screen), so up to 1080px the links move
+       into the menu behind the toggle. Phone-only tweaks stay in the 640px block. */
+    @media (max-width: 1080px) {
       .nav-anchor { display: none; }
-      .nav-inner .btn { padding: .5rem .85rem; font-size: .88rem; }
 
       .nav-toggle {
         display: inline-flex; align-items: center; justify-content: center;
@@ -407,6 +392,27 @@
         box-shadow: 0 16px 28px rgba(15,23,42,.1);
       }
       .nav-menu .nav-link { padding: .75rem .5rem; font-size: .98rem; }
+    }
+    @media (max-width: 640px) {
+      .hero { padding-top: 2.2rem; padding-bottom: 2.2rem; }
+      .hero .btn-lg { padding: .8rem 1.05rem; font-size: .95rem; } /* both buttons on one line from 360 px */
+      section { padding: 2.6rem 0; }
+      .change { padding: 1.2rem 1.2rem; }
+      .piece { grid-template-columns: minmax(0, 1fr); gap: .15rem; padding: .85rem 1.2rem; }
+      .example-head { padding: 1rem 1.2rem .8rem; }
+      table { font-size: .86rem; }
+      th, td { padding: .55rem .45rem; }
+      th:first-child, td:first-child { padding-left: 1rem; }
+      th:last-child, td:last-child { padding-right: 1rem; }
+      .per > div { padding: .9rem 1.2rem; }
+      .per .big { font-size: 1.25rem; }
+      .item th, .item td { padding: .5rem .7rem; }
+      .item-name { padding: .75rem .7rem .65rem; }
+      .result .big { font-size: 1.2rem; }
+      .final { padding: 1.6rem 1.3rem; margin-bottom: 3rem; }
+      .nav-inner { padding: .7rem 1rem; gap: .4rem; }
+      .brand { font-size: 1.05rem; }
+      .nav-inner .btn { padding: .5rem .85rem; font-size: .88rem; }
     }
     @media (max-width: 359px) {
       .nav-login { display: none; }
@@ -465,7 +471,7 @@
         if (!menu.classList.contains('open')) return;
         if (!menu.contains(e.target) && !toggle.contains(e.target)) close();
       });
-      window.addEventListener('resize', function () { if (window.innerWidth > 640) close(); });
+      window.addEventListener('resize', function () { if (window.innerWidth > 1080) close(); });
     })();
   </script>
 

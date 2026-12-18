@@ -205,7 +205,7 @@
     .rm:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
 
     /* ===== HERO ===== */
-    .hero { padding: 3.5rem 0 1.8rem; text-align: center; }
+    .hero { padding-top: 3.5rem; padding-bottom: 1.8rem; text-align: center; } /* top and bottom only: .wrap gives the sides */
     .eyebrow {
       display: inline-flex; align-items: center; gap: .5rem;
       color: var(--primary); margin-bottom: 1.2rem;
@@ -313,6 +313,13 @@
     .stat .note { font-size: .78rem; color: var(--text-muted); min-height: 1.2em; }
     .res-warn { background: #fffbeb; border: 1px solid #fcd34d; color: #92400e; border-radius: var(--radius-sm); padding: .7rem .9rem; font-size: .9rem; margin-bottom: .9rem; }
     .fine { font-size: .82rem; color: var(--text-muted); margin-top: 1rem; }
+    /* The next step, beside the result: from a cost to a menu price. */
+    .next-tool {
+      margin-top: 1rem; padding: .75rem .95rem; font-size: .92rem;
+      background: #f0f9ff; border: 1px solid #bae6fd; border-radius: var(--radius-sm);
+    }
+    .next-tool a { color: var(--primary); font-weight: 600; text-decoration: none; }
+    .next-tool a:hover { text-decoration: underline; }
 
     /* ===== ARTICLE ===== */
     .prose { max-width: 720px; margin: 0 auto; }
@@ -357,13 +364,12 @@
     footer a { color: var(--text-muted); text-decoration: none; }
     footer a:hover { color: var(--text); text-decoration: underline; }
 
-    @media (max-width: 640px) {
-      .hero { padding: 2.6rem 0 1.2rem; }
-      section { padding: 2.2rem 0; }
-      .nav-inner { padding: .7rem 1rem; gap: .4rem; }
-      .brand { font-size: 1.05rem; }
+    /* Tablets and small laptops: below about 1,030px the menu links, Log in and
+       the button no longer fit beside the logo (measured 2026-12-18: the Request
+       access button was pushed off the screen), so up to 1080px the links move
+       into the menu behind the toggle. Phone-only tweaks stay in the 640px block. */
+    @media (max-width: 1080px) {
       .nav-anchor { display: none; }
-      .nav-inner .btn { padding: .5rem .85rem; font-size: .88rem; }
 
       .nav-toggle {
         display: inline-flex; align-items: center; justify-content: center;
@@ -385,6 +391,13 @@
         box-shadow: 0 16px 28px rgba(15,23,42,.1);
       }
       .nav-menu .nav-link { padding: .75rem .5rem; font-size: .98rem; }
+    }
+    @media (max-width: 640px) {
+      .hero { padding-top: 2.6rem; padding-bottom: 1.2rem; }
+      section { padding: 2.2rem 0; }
+      .nav-inner { padding: .7rem 1rem; gap: .4rem; }
+      .brand { font-size: 1.05rem; }
+      .nav-inner .btn { padding: .5rem .85rem; font-size: .88rem; }
     }
     @media (max-width: 359px) {
       .nav-login { display: none; }
@@ -444,7 +457,7 @@
         if (!menu.classList.contains('open')) return;
         if (!menu.contains(e.target) && !toggle.contains(e.target)) close();
       });
-      window.addEventListener('resize', function () { if (window.innerWidth > 640) close(); });
+      window.addEventListener('resize', function () { if (window.innerWidth > 1080) close(); });
     })();
   </script>
 
@@ -511,6 +524,7 @@
             <div class="stat"><div class="k" id="resTargetLbl">Price for your target</div><div class="v" id="resTarget">—</div></div>
           </div>
           <p class="fine">An estimate from the numbers you typed. It covers ingredients only, not labour, packaging or overhead. Use any currency: the calculator only multiplies.</p>
+          <p class="next-tool">Need prices for your menu? Our free <a href="/menu-pricing-calculator">menu pricing calculator</a> works them out from your costs, by target food cost, markup or profit per plate, for one dish or a whole list.</p>
         </div>
       </div>
     </div>

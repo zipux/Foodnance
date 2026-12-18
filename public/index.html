@@ -353,14 +353,9 @@
     .btn-lg { font-size: .98rem; padding: .85rem 1.5rem; }
 
     /* ===== HERO ===== */
-    .hero { padding: 4.5rem 0 3.5rem; }
+    .hero { padding-top: 4.5rem; padding-bottom: 3.5rem; } /* top and bottom only: .wrap gives the sides */
     .hero-row { display: flex; gap: 3.25rem; align-items: flex-start; flex-wrap: wrap; }
     .hero-main { flex: 1 1 460px; max-width: 540px; }
-    .eyebrow {
-      display: inline-flex; align-items: center; gap: .55rem;
-      color: var(--primary); margin-bottom: 1.3rem;
-    }
-    .eyebrow .kicker { font-size: .72rem; }
     h1 {
       font-family: 'Fraunces', Georgia, serif; font-weight: 600;
       font-size: clamp(2.1rem, 4.6vw, 3rem);
@@ -502,19 +497,13 @@
       .shot-row, .shot-row.flip, .shot-row.wide { grid-template-columns: minmax(0, 1fr); gap: 1.2rem; }
       .shot-row.flip .shot { order: 0; }
     }
-    @media (max-width: 640px) {
-      .hero { padding: 3rem 0 2rem; }
-      section { padding: 2.5rem 0; }
-      .nav-inner { padding: .7rem 1rem; gap: .4rem; }
-      .brand { font-size: 1.05rem; }
-      /* The three in-page links don't fit beside the brand, Log in and the
-         button on a phone, and the page is one scroll anyway. */
+    /* Tablets and small laptops: below about 1,030px the menu links, Log in and
+       the button no longer fit beside the logo (measured 2026-12-18: the Request
+       access button was pushed off the screen), so up to 1080px the links move
+       into the menu behind the toggle. Phone-only tweaks stay in the 640px block. */
+    @media (max-width: 1080px) {
       .nav-anchor { display: none; }
-      .nav-inner .btn { padding: .5rem .85rem; font-size: .88rem; }
 
-      /* The links dropped above (Features/How/Calculator/Pricing/FAQ) move
-         into this menu instead of disappearing — the footer repeats them,
-         but nobody should have to scroll the whole page to find Pricing. */
       .nav-toggle {
         display: inline-flex; align-items: center; justify-content: center;
         width: 2.2rem; height: 2.2rem; margin-right: -.3rem;
@@ -536,6 +525,13 @@
       }
       .nav-menu .nav-link { padding: .75rem .5rem; font-size: .98rem; }
     }
+    @media (max-width: 640px) {
+      .hero { padding-top: 3rem; padding-bottom: 2rem; }
+      section { padding: 2.5rem 0; }
+      .nav-inner { padding: .7rem 1rem; gap: .4rem; }
+      .brand { font-size: 1.05rem; }
+      .nav-inner .btn { padding: .5rem .85rem; font-size: .88rem; }
+    }
     /* Narrow phones (measured: brand + Log in + button stop fitting below 360px).
        Log in still lives in the hamburger menu, so nobody loses the way in. */
     @media (max-width: 359px) {
@@ -552,7 +548,6 @@
     <symbol id="i-xmark" viewBox="0 0 384 512"><path d="M342.6 150.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L192 210.7 86.6 105.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L146.7 256 41.4 361.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L192 301.3 297.4 406.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L237.3 256 342.6 150.6z"/></symbol>
     <symbol id="i-arrow-down" viewBox="0 0 384 512"><path d="M169.4 470.6c12.5 12.5 32.8 12.5 45.3 0l160-160c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L224 370.8 224 64c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 306.7L54.6 265.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l160 160z"/></symbol>
     <symbol id="i-arrow-trend-up" viewBox="0 0 576 512"><path d="M384 160c-17.7 0-32-14.3-32-32s14.3-32 32-32H544c17.7 0 32 14.3 32 32V288c0 17.7-14.3 32-32 32s-32-14.3-32-32V205.3L342.6 374.6c-12.5 12.5-32.8 12.5-45.3 0L192 269.3 54.6 406.6c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3l160-160c12.5-12.5 32.8-12.5 45.3 0L320 306.7 466.7 160H384z"/></symbol>
-    <symbol id="i-bolt" viewBox="0 0 448 512"><path d="M349.4 44.6c5.9-13.7 1.5-29.7-10.6-38.5s-28.6-8-39.9 1.8l-256 224c-10 8.8-13.6 22.9-8.9 35.3S50.7 288 64 288H175.5L98.6 467.4c-5.9 13.7-1.5 29.7 10.6 38.5s28.6 8 39.9-1.8l256-224c10-8.8 13.6-22.9 8.9-35.3s-16.6-20.7-30-20.7H272.5L349.4 44.6z"/></symbol>
     <symbol id="i-book-open" viewBox="0 0 576 512"><path d="M249.6 471.5c10.8 3.8 22.4-4.1 22.4-15.5V78.6c0-4.2-1.6-8.4-5-11C247.4 52 202.4 32 144 32C93.5 32 46.3 45.3 18.1 56.1C6.8 60.5 0 71.7 0 83.8V454.1c0 11.9 12.8 20.2 24.1 16.5C55.6 460.1 105.5 448 144 448c33.9 0 79 14 105.6 23.5zm76.8 0C353 462 398.1 448 432 448c38.5 0 88.4 12.1 119.9 22.6c11.3 3.8 24.1-4.6 24.1-16.5V83.8c0-12.1-6.8-23.3-18.1-27.6C529.7 45.3 482.5 32 432 32c-58.4 0-103.4 20-123 35.6c-3.3 2.6-5 6.8-5 11V456c0 11.4 11.7 19.3 22.4 15.5z"/></symbol>
     <symbol id="i-boxes-stacked" viewBox="0 0 576 512"><path d="M248 0H208c-26.5 0-48 21.5-48 48V160c0 35.3 28.7 64 64 64H352c35.3 0 64-28.7 64-64V48c0-26.5-21.5-48-48-48H328V80c0 8.8-7.2 16-16 16H264c-8.8 0-16-7.2-16-16V0zM64 256c-35.3 0-64 28.7-64 64V448c0 35.3 28.7 64 64 64H224c35.3 0 64-28.7 64-64V320c0-35.3-28.7-64-64-64H184v80c0 8.8-7.2 16-16 16H120c-8.8 0-16-7.2-16-16V256H64zM352 512H512c35.3 0 64-28.7 64-64V320c0-35.3-28.7-64-64-64H472v80c0 8.8-7.2 16-16 16H408c-8.8 0-16-7.2-16-16V256H352c-15 0-28.8 5.1-39.7 13.8c4.9 10.4 7.7 22 7.7 34.2V464c0 12.2-2.8 23.8-7.7 34.2C323.2 506.9 337 512 352 512z"/></symbol>
     <symbol id="i-bread-slice" viewBox="0 0 512 512"><path d="M256 32C192 32 0 64 0 192c0 35.3 28.7 64 64 64V432c0 26.5 21.5 48 48 48H400c26.5 0 48-21.5 48-48V256c35.3 0 64-28.7 64-64C512 64 320 32 256 32z"/></symbol>
@@ -612,7 +607,7 @@
         if (!menu.classList.contains('open')) return;
         if (!menu.contains(e.target) && !toggle.contains(e.target)) close();
       });
-      window.addEventListener('resize', function () { if (window.innerWidth > 640) close(); });
+      window.addEventListener('resize', function () { if (window.innerWidth > 1080) close(); });
     })();
   </script>
 
@@ -622,8 +617,6 @@
   <div class="hero wrap">
     <div class="hero-row">
       <div class="hero-main">
-        <div class="eyebrow"><span class="kicker"><svg class="ic" style="width:.875em" aria-hidden="true" focusable="false"><use href="#i-bolt"/></svg> Now onboarding first Canadian customers</span></div>
-
         <h1>Know your <span class="accent">real food cost</span></h1>
 
         <p class="def">Foodnance is food costing software for independent restaurants, bakeries and commissaries in Canada.</p>
